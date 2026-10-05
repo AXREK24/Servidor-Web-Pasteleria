@@ -1,0 +1,227 @@
+// ─────────────────────────────────────────────────────────────
+// PRISMA SCHEMA — Dulce Tentación Bakery
+// ─────────────────────────────────────────────────────────────
+// Generar cliente:    npx prisma generate
+// Crear migración:    npx prisma migrate dev --name init
+// Aplicar producción: npx prisma migrate deploy
+// Inspector visual:   npx prisma studio
+//
+// IMPORTANTE: los nombres de campos coinciden con el frontend
+// (CartContext, CheckoutForm, ContactPage, products.js).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ═══════════════════════════════════════════════════════════════
+// VALORES CONTROLADOS (String, no enum — SQLite no soporta enums)
+// La validación de estos valores se hace en la capa de la API
+// (backend/src/routes/*.js), no en la base de datos.
+//
+// Category:      CUMPLEANOS | BODAS | COMUNIONES | BAUTIZOS | EMPRESAS | TEMATICAS
+// OrderStatus:   PENDING | CONFIRMED | IN_PRODUCTION | READY | DELIVERED | CANCELLED
+// PaymentMethod: STRIPE | BIZUM | TRANSFER | CASH
+// PaymentStatus: PENDING | PAID | REFUNDED | FAILED
+// MessageStatus: NEW | READ | REPLIED | ARCHIVED
+// ═══════════════════════════════════════════════════════════════
+
+// ═══════════════════════════════════════════════════════════════
+// CATÁLOGO DE PRODUCTOS
+// ═══════════════════════════════════════════════════════════════
+
+model Product {
+  id           Int       @id @default(autoincrement())
+  slug         String    @unique
+  name         String
+  description  String
+  category     String
+  basePrice    Float
+  isActive     Boolean   @default(true)
+  isFeatured   Boolean   @default(false)
+  badge        String?   // "Bestseller", "Premium", etc.
+
+  // Estética visual (placeholders en frontend)
+  bgColor      String?   // "#D8C9B8"
+  accentColor  String?   // "#B08D5C"
+  hashtags     String?   // "#tartaspersonalizadas #madrid"
+
+  // Métricas sociales
+  rating       Float  @default(5.0) 
+  reviewCount  Int       @default(0)
+
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  sizes        ProductSize[]
+  images       ProductImage[]
+  orderItems   OrderItem[]
+
+  @@index([category, isActive])
+  @@index([isFeatured])
+}
+
+model ProductSize {
+  id         Int      @id @default(autoincrement())
+  productId  Int
+  label      String   // "8 personas", "12 personas"
+  price      Float
+  sortOrder  Int      @default(0)
+
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+}
+
+model ProductImage {
+  id         Int      @id @default(autoincrement())
+  productId  Int
+  url        String
+  altText    String?
+  isMain     Boolean  @default(false)
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+}
+
+// ═══════════════════════════════════════════════════════════════
+// CLIENTES Y PEDIDOS
+// ═══════════════════════════════════════════════════════════════
+
+model Customer {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String
+  phone     String?
+  address   String?
+  city      String?
+  zip       String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orders    Order[]
+  messages  ContactMessage[]
+
+  @@index([email])
+}
+
+model Order {
+  id              Int            @id @default(autoincrement())
+  orderNumber     String         @unique  // "DT-A3F2K"
+  customerId      Int
+  status          String         @default("PENDING")
+
+  // Importes
+  subtotal        Float
+  shipping        Float  @default(0) 
+  total           Float
+
+  // Datos de entrega (snapshot al momento de la compra)
+  deliveryName    String
+  deliveryEmail   String
+  deliveryPhone   String
+  deliveryAddress String?
+  deliveryCity    String         @default("Madrid")
+  deliveryZip     String?
+  deliveryNotes   String?
+  eventDate       DateTime?
+
+  // Pago
+  paymentMethod   String         @default("STRIPE")
+  paymentStatus   String         @default("PENDING")
+  stripeSessionId String?        @unique
+  paidAt          DateTime?
+
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  customer        Customer       @relation(fields: [customerId], references: [id])
+  items           OrderItem[]
+
+  @@index([customerId])
+  @@index([status])
+  @@index([orderNumber])
+}
+
+model OrderItem {
+  id          Int      @id @default(autoincrement())
+  orderId     Int
+  productId   Int
+
+  // Snapshot — para que cambios futuros en Product no afecten pedidos antiguos
+  productName String
+  sizeLabel   String   // "12 personas"
+  unitPrice   Float
+  quantity    Int      @default(1)
+  subtotal    Float
+
+  customNote  String?  // dedicatoria, alergias específicas...
+
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     Product  @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+// ═══════════════════════════════════════════════════════════════
+// FORMULARIO DE CONTACTO
+// ═══════════════════════════════════════════════════════════════
+
+model ContactMessage {
+  id         Int           @id @default(autoincrement())
+  customerId Int?
+
+  name       String
+  email      String
+  phone      String?
+  eventType  String        // "cumpleaños", "boda", "comunion", etc.
+  eventDate  DateTime?
+  guests     Int?
+  message    String
+
+  status     String        @default("NEW")
+  notes      String?  // notas internas de Dinamar
+
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  customer   Customer?     @relation(fields: [customerId], references: [id])
+
+  @@index([status])
+  @@index([email])
+}
+
+// ═══════════════════════════════════════════════════════════════
+// INSTAGRAM CACHE
+// ═══════════════════════════════════════════════════════════════
+
+model InstagramPost {
+  id          String   @id            // ID nativo de Instagram
+  mediaUrl    String
+  permalink   String
+  caption     String?
+  mediaType   String   @default("IMAGE")  // IMAGE | VIDEO | CAROUSEL_ALBUM
+  likesCount  Int      @default(0)
+  timestamp   DateTime
+  syncedAt    DateTime @default(now()) @updatedAt
+
+  @@index([timestamp])
+}
+
+// ═══════════════════════════════════════════════════════════════
+// CONFIGURACIÓN DEL SITIO
+// ═══════════════════════════════════════════════════════════════
+
+model SiteConfig {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
