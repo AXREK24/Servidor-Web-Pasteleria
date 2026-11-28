@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Reglas de negocio del catálogo y del configurador de tartas.
  * ─────────────────────────────────────────────────────────────
  * Fuente única de verdad para precios: el frontend pide estas opciones
@@ -48,7 +48,7 @@ export const SHIPPING = {
 };
 
 /** Días mínimos entre el encargo y la entrega. */
-export const LEAD_DAYS = { standard: 2, custom: 5 };
+export const LEAD_DAYS = { standard: 3, custom: 5 };
 
 /* ─────────────────────────────────────────────────────────────
    CONFIGURADOR DE TARTA PERSONALIZADA
@@ -64,8 +64,8 @@ export const CUSTOM_CAKE = {
     { id: "s40", label: "40 raciones · 3 pisos", price: 210 },
   ],
   flavours: [
-    { id: "vainilla",   label: "Vainilla de Madagascar", price: 0 },
-    { id: "chocolate",  label: "Chocolate al 70 %",      price: 0 },
+    { id: "vainilla",   label: "Vainilla", price: 0 },
+    { id: "chocolate",  label: "Chocolate negro",      price: 0 },
     { id: "limon",      label: "Limón y amapola",        price: 0 },
     { id: "zanahoria",  label: "Zanahoria y nuez",       price: 4 },
     { id: "redvelvet",  label: "Red velvet",             price: 4 },

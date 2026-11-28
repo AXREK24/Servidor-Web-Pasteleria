@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Seed — carta inicial de Dulce Tentación
  * ─────────────────────────────────────────────────────────────
  * Ejecutar:  npm run db:seed   (idempotente: upsert por slug)
@@ -31,7 +31,7 @@ const PRODUCTS = [
   {
     slug: "tarta-fresas-nata", category: "CUMPLEANOS", sortOrder: 2,
     name: "Tarta de fresas y nata",
-    description: "Tres capas de bizcocho genovés empapado en almíbar suave, nata montada al momento y fresas de Aranjuez cuando es temporada. Ligera, fresca y para todas las edades.",
+    description: "Tres capas de bizcocho genovés empapado en almíbar suave, nata montada al momento y fresas frescas. Ligera, fresca y para todas las edades.",
     ingredients: "Harina de trigo, huevo, azúcar, nata, fresas, mantequilla",
     allergens: "gluten,huevo,leche",
     photo: "tarta-fresas-nata", isFeatured: true,
@@ -41,7 +41,7 @@ const PRODUCTS = [
     slug: "tarta-capas-cacao", category: "CUMPLEANOS", sortOrder: 3,
     name: "Tarta de capas de cacao",
     description: "Base de brownie, capas de crema de mascarpone y bizcocho de cacao, terminada con cacao puro espolvoreado. Para quien pide «la de chocolate» sin dudar.",
-    ingredients: "Harina de trigo, huevo, chocolate 70 %, cacao, mascarpone, nata, azúcar, mantequilla",
+    ingredients: "Harina de trigo, huevo, chocolate negro, cacao, mascarpone, nata, azúcar, mantequilla",
     allergens: "gluten,huevo,leche,soja",
     photo: "porcion-tarta-cacao",
     sizes: sizes(["8 raciones", 46], ["12 raciones", 64], ["16 raciones", 84]),
@@ -103,7 +103,7 @@ const PRODUCTS = [
   {
     slug: "rollos-canela", category: "DULCES", sortOrder: 10,
     name: "Rollos de canela",
-    description: "Masa de brioche fermentada despacio, canela de Ceilán y glaseado de queso crema. Para desayunos de domingo y oficinas con hambre.",
+    description: "Masa de brioche fermentada despacio, canela y glaseado de queso crema. Para desayunos de domingo y oficinas con hambre.",
     ingredients: "Harina de trigo, leche, mantequilla, huevo, azúcar moreno, canela, queso crema, levadura",
     allergens: "gluten,huevo,leche",
     photo: "rollos-canela",
