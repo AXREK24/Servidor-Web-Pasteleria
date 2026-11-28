@@ -6,6 +6,16 @@ Web de **Dulce Tentación**, pastelería por encargo de Dinamar en Madrid: carta
 
 ---
 
+## Verla en GitHub Codespaces y compartir el enlace
+
+1. En GitHub, en el repositorio, cambia a la rama `rediseno-profesional`.
+2. Pulsa **Code → Codespaces → Create codespace on rediseno-profesional**.
+3. Espera a que termine de instalar (la primera vez tarda unos minutos). Se arranca sola y abre la web.
+   - Si no arranca: en la terminal, `cd dulce-tentacion && node scripts/dev.mjs`.
+   - La clave del panel `/admin` aparece en la terminal durante la instalación (y queda en `dulce-tentacion/backend/.env`).
+4. Para compartirla: pestaña **Puertos** → puerto **5173** → clic derecho → **Visibilidad del puerto → Público**. Copia la dirección (`https://…-5173.app.github.dev`) y mándala.
+5. El enlace funciona mientras el codespace esté encendido. Al pararlo, deja de funcionar.
+
 ## Arrancar en local (Windows 11)
 
 Requisitos: **Node.js 20 o superior** (`node --version`) y Git.
@@ -25,14 +35,10 @@ cd backend; npm run setup; cd ..
 
 Guarda la clave que imprime: es la contraseña de `/admin` (también queda en `backend/.env` como `ADMIN_API_KEY`).
 
-**3. Arrancar** en dos terminales:
+**3. Arrancar** backend y frontend a la vez:
 
 ```powershell
-cd backend; npm run dev
-```
-
-```powershell
-cd frontend; npm run dev
+node scripts/dev.mjs
 ```
 
 Abre <http://localhost:5173>. El frontend reenvía `/api` al backend en `:4000`.
@@ -86,10 +92,13 @@ dulce-tentacion/
 
 ## Diseño
 
-- **Paleta:** crema `#f6efe6`, cacao `#2e1f18`, frambuesa tostada `#a33a2b` (botones y enlaces) y miel `#c88a2e` (detalles).
-- **Tipografía:** Source Serif 4 para titulares y Libre Franklin para lectura, alojadas en la propia web.
+Inspirado en cómo se presentan las pastelerías con más tráfico (barra de aviso, cinta de texto, botones redondeados, fotos grandes y bloques de color), con una identidad propia:
+
+- **Paleta:** crema `#f6efe6`, rosa glaseado `#f6dcd3` (bloques de color), cacao `#2e1f18`, frambuesa tostada `#a33a2b` (botones y enlaces) y miel `#c88a2e` (sellos y detalles).
+- **Tipografía:** Fraunces en su versión suave para titulares y Figtree para lectura, alojadas en la propia web.
+- **Forma:** botones en píldora, fotos redondeadas y en arco, ocasiones en círculo, borde festoneado entre secciones (como el blonda de una tarta) y un sello giratorio «Hecho a mano · Madrid».
 - **Espaciado:** escala de 4 px (`--s1` … `--s10`), contenedor de 1200 px.
-- **Movimiento:** entrada del hero, aparición suave de los textos al hacer scroll, zoom de foto y elevación de tarjetas al pasar el ratón, microinteracciones en botones y carrito. Todo se desactiva con `prefers-reduced-motion`.
+- **Movimiento:** entrada del hero, aparición suave de los textos al hacer scroll, cinta de texto que se pausa al pasar el ratón, zoom de foto y elevación de tarjetas, microinteracciones en botones y carrito. Todo se detiene con `prefers-reduced-motion`.
 
 ## Producción
 

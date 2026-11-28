@@ -45,10 +45,13 @@ app.use(helmet());
 
 // CLIENT_URL admite varias URLs separadas por comas (local + producción)
 const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173").split(",").map(s => s.trim());
+// En GitHub Codespaces la web se abre desde https://<nombre>-5173.app.github.dev
+const codespacesHost = process.env.CODESPACE_NAME ? `${process.env.CODESPACE_NAME}-5173.app.github.dev` : null;
 app.use(cors({
   origin(origin, cb) {
-    // Sin cabecera Origin (curl, mismo origen vía proxy de Vite) se permite
+    // Sin cabecera Origin (curl, peticiones del mismo servidor) se permite
     if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
+    if (codespacesHost && origin === `https://${codespacesHost}`) return cb(null, true);
     cb(Object.assign(new Error("Origen no permitido"), { status: 403, expose: true }));
   },
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
