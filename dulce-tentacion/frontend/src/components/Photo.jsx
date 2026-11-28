@@ -25,12 +25,20 @@ export default function Photo({
     return null;
   }
 
+  // Si el marco es más vertical que la foto, la foto se recorta y se muestra
+  // más ancha que el marco: se pide un archivo proporcionalmente mayor.
+  const FRAME = { "4x5": 0.8, "1x1": 1, "4x3": 4 / 3, "3x2": 1.5 };
+  const factor = FRAME[ratio] ? Math.max(1, (p.width / p.height) / FRAME[ratio]) : 1;
+  const effectiveSizes = factor > 1.02
+    ? sizes.split(",").map(part => part.replace(/(\d+(?:\.\d+)?)(vw|px)\s*$/, (_, n, unit) => `${Math.ceil(Number(n) * factor)}${unit}`)).join(",")
+    : sizes; // solo se escala el ancho final de cada tramo, nunca la condición (min-width: …)
+
   return (
     <div className={frame}>
       <img
         src={p.src}
         srcSet={p.srcset}
-        sizes={sizes}
+        sizes={effectiveSizes}
         width={p.width}
         height={p.height}
         alt={alt ?? p.alt}

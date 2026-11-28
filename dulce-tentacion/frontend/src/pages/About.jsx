@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useMeta, useReveal } from "../lib/hooks";
 import { BUSINESS } from "../data/site";
 import Photo from "../components/Photo";
+import PageHead from "../components/PageHead";
 
 const VALUES = [
   ["Ingredientes que se notan", "Mantequilla de verdad, nata fresca, chocolate de buena cobertura y fruta de temporada. Si en invierno no hay fresas buenas, te propondremos otra fruta."],
@@ -18,23 +19,24 @@ export default function About() {
   const r2 = useReveal();
 
   return (
-    <main id="contenido" className="page-top">
-      <section className="wrap section" style={{ paddingTop: 0 }} aria-labelledby="about-title">
-        <div className="split">
-          <div ref={r1}>
-            <p className="eyebrow">Nosotros</p>
-            <h1 id="about-title">Detrás de cada encargo está Dinamar</h1>
-            <div className="prose" style={{ marginTop: 24 }}>
-              <p className="lead">Dulce Tentación es el obrador de Dinamar, pastelera en Madrid especializada en tartas personalizadas.</p>
-              <p>Hace tartas para cumpleaños, bodas, comuniones, bautizos y eventos de empresa, y cajas de dulces para regalar. Cada encargo se hornea para su fecha y se decora a mano.</p>
-              <p>No hay dos tartas iguales porque no hay dos celebraciones iguales. Antes de encender el horno, Dinamar pregunta por el diseño, los sabores, el número de invitados y el estilo de la fiesta, y a partir de ahí propone.</p>
-            </div>
-            <div className="btn-row" style={{ marginTop: 32 }}>
-              <Link to="/personaliza" className="btn">Diseñar mi tarta</Link>
-              <a href={BUSINESS.whatsappOrder} className="btn btn--ghost" target="_blank" rel="noopener noreferrer">Hablar con Dinamar</a>
-            </div>
+    <main id="contenido">
+      <PageHead
+        id="about-title"
+        eyebrow="Nosotros"
+        title={<>Detrás de cada encargo <em>está Dinamar</em></>}
+        lead="Dulce Tentación es el obrador de Dinamar, pastelera en Madrid especializada en tartas personalizadas."
+      >
+        <Photo name="obrador-masa" ratio="4x5" className="photo--arch" priority sizes="(min-width: 900px) 40vw, 100vw" />
+      </PageHead>
+
+      <section className="wrap page-body" aria-label="Nuestra historia">
+        <div ref={r1} className="prose" style={{ maxWidth: 720 }}>
+          <p className="lead">Hace tartas para cumpleaños, bodas, comuniones, bautizos y eventos de empresa, y cajas de dulces para regalar. Cada encargo se hornea para su fecha y se decora a mano.</p>
+          <p>No hay dos tartas iguales porque no hay dos celebraciones iguales. Antes de encender el horno, Dinamar pregunta por el diseño, los sabores, el número de invitados y el estilo de la fiesta, y a partir de ahí propone.</p>
+          <div className="btn-row" style={{ marginTop: 16 }}>
+            <Link to="/personaliza" className="btn">Diseñar mi tarta</Link>
+            <a href={BUSINESS.whatsappOrder} className="btn btn--ghost" target="_blank" rel="noopener noreferrer">Hablar con Dinamar</a>
           </div>
-          <Photo name="obrador-masa" ratio="4x5" priority sizes="(min-width: 900px) 50vw, 100vw" />
         </div>
       </section>
 

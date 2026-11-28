@@ -51,5 +51,9 @@
     padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
     background: rgba(246, 239, 230, .96); backdrop-filter: blur(8px); border-top: 1px solid var(--line);
   }
-  .mobile-bar .btn { white-space: nowrap; overflow-wrap: normal; padding-inline: 12px; }
+  .mobile-bar .btn { white-space: nowrap; overflow-wrap: normal; padding-inline: 12px; min-width: 0; }
+}
+@media (max-width: 379px) {
+  .mobile-bar { grid-template-columns: 52px 1fr; }
+  .mobile-bar__label { display: none; }
 }

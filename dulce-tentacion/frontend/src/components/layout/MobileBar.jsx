@@ -10,8 +10,8 @@ export default function MobileBar() {
   if (["/admin", "/encargo", "/personaliza"].some(p => pathname.startsWith(p))) return null;
   return (
     <div className="mobile-bar">
-      <a href={BUSINESS.whatsappOrder} className="btn btn--ghost" target="_blank" rel="noopener noreferrer">
-        <MessageCircle size={18} aria-hidden="true" /> WhatsApp
+      <a href={BUSINESS.whatsappOrder} className="btn btn--ghost" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp">
+        <MessageCircle size={18} aria-hidden="true" /> <span className="mobile-bar__label">WhatsApp</span>
       </a>
       <Link to="/personaliza" className="btn">Diseñar mi tarta</Link>
     </div>

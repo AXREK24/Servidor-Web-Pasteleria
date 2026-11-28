@@ -7,10 +7,11 @@
 
 import { useMemo, useState } from "react";
 import { Check, Plus } from "lucide-react";
-import { useApi, useMeta, useReveal } from "../lib/hooks";
+import { useApi, useMeta } from "../lib/hooks";
 import { useCart } from "../context/CartContext";
 import { euro } from "../lib/format";
 import Photo from "../components/Photo";
+import PageHead from "../components/PageHead";
 import "./CustomCake.css";
 
 const STEPS = [
@@ -44,7 +45,6 @@ export default function CustomCake() {
   });
   const { data: opts, error, loading } = useApi("/custom-cake/options");
   const { add } = useCart();
-  const headRef = useReveal();
   const [cfg, setCfg] = useState({ size: "s12", flavour: "vainilla", filling: "nata-fresa", covering: "buttercream", extras: [], message: "" });
   const [added, setAdded] = useState(false);
 
@@ -79,16 +79,16 @@ export default function CustomCake() {
   };
 
   return (
-    <main id="contenido" className="page-top">
-      <section className="wrap section" style={{ paddingTop: 0 }} aria-labelledby="config-title">
-        <div className="config-intro">
-          <div ref={headRef}>
-            <p className="eyebrow">Tarta a medida</p>
-            <h1 id="config-title">Diseña tu tarta y mira el precio al momento</h1>
-            <p className="lead">Elige las cuatro capas de la tarta, añade los detalles y escribe la dedicatoria. Dinamar revisa cada diseño y te escribe para afinar colores y decoración.</p>
-          </div>
-          <Photo name="manga-pastelera" ratio="4x3" priority sizes="(min-width: 900px) 40vw, 100vw" />
-        </div>
+    <main id="contenido">
+      <PageHead
+        id="config-title"
+        eyebrow="Tarta a medida"
+        title={<>Diseña tu tarta y <em>mira el precio al momento</em></>}
+        lead="Elige las cuatro capas, añade los detalles y escribe la dedicatoria. Dinamar revisa cada diseño y te escribe para afinar colores y decoración."
+      >
+        <Photo name="manga-pastelera" ratio="4x3" priority sizes="(min-width: 900px) 40vw, 100vw" />
+      </PageHead>
+      <section className="wrap page-body" aria-labelledby="config-title">
 
         {error && <p className="alert" role="alert">{error.message}</p>}
         {loading && <p className="catalog-status" role="status">Cargando opciones…</p>}

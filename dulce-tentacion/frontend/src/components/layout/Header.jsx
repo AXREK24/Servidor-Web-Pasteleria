@@ -30,6 +30,11 @@ export default function Header() {
 
   return (
     <header className={`site-header${scrolled || menuOpen ? " is-solid" : ""}`}>
+      <p className="announce">
+        <span>Entrega gratis en Madrid a partir de 60 €</span>
+        <span className="announce__sep" aria-hidden="true">✦</span>
+        <span className="announce__more">Encargos con 3 días de antelación</span>
+      </p>
       <div className="wrap site-header__bar">
         <Link to="/" className="site-header__brand" aria-label="Dulce Tentación, inicio">
           <Logo />

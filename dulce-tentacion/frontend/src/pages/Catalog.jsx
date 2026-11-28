@@ -1,6 +1,7 @@
 import { useSearchParams, Link } from "react-router-dom";
-import { useApi, useMeta, useReveal } from "../lib/hooks";
+import { useApi, useMeta } from "../lib/hooks";
 import ProductCard from "../components/catalog/ProductCard";
+import PageHead from "../components/PageHead";
 
 export default function Catalog() {
   useMeta({
@@ -11,19 +12,19 @@ export default function Catalog() {
   const active = params.get("categoria") || "";
   const cats = useApi("/products/categories");
   const list = useApi(`/products${active ? `?category=${encodeURIComponent(active)}` : ""}`);
-  const headRef = useReveal();
 
   const total = cats.data?.categories.reduce((s, c) => s + c.count, 0);
   const select = id => setParams(id ? { categoria: id } : {}, { replace: true });
 
   return (
-    <main id="contenido" className="page-top">
-      <section className="wrap section" style={{ paddingTop: 0 }} aria-labelledby="carta-title">
-        <div ref={headRef} className="section-head">
-          <p className="eyebrow">La carta</p>
-          <h1 id="carta-title">Tartas y dulces para encargar</h1>
-          <p className="lead">Cada producto tiene sus tamaños, precio, ingredientes y alérgenos. ¿Buscas algo que no está? <Link to="/personaliza" className="link">Diseña tu tarta</Link>.</p>
-        </div>
+    <main id="contenido">
+      <PageHead
+        id="carta-title"
+        eyebrow="La carta"
+        title={<>Tartas y dulces <em>para encargar</em></>}
+        lead={<>Cada producto con sus tamaños, precio, ingredientes y alérgenos. ¿Buscas algo que no está? <Link to="/personaliza" className="link">Diseña tu tarta</Link>.</>}
+      />
+      <section className="wrap page-body" aria-labelledby="carta-title">
 
         {cats.data && (
           <ul className="filters" aria-label="Filtrar por categoría">

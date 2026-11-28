@@ -1,5 +1,26 @@
 /* Estilos compartidos por páginas de contenido */
 
+/* Bloques redondeados: una sola familia de tarjeta en toda la web */
+.form-card, .success, .config__summary, .checkout__summary, .admin-card, .admin-form, .alert, .spec {
+  border-radius: var(--radius-lg);
+}
+.alert { border-radius: var(--radius); }
+.spec { border-radius: 0; }
+.drawer__panel { border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
+.cart-line__img, .cart-line__img .photo, .checkout__summary .photo { border-radius: 14px; }
+.cart-line__img--custom, .sum-custom { border-radius: 14px; }
+.qty { border-radius: var(--pill) !important; }
+.qty button { border-radius: 50%; }
+.config-step__n { background: var(--rose) !important; color: var(--rasp) !important; font-family: var(--serif) !important; font-size: 1.1rem !important; }
+
+/* Cabecera de página interior */
+.page-head { padding: calc(var(--header-h) + clamp(32px, 5vw, 64px)) 0 clamp(40px, 6vw, 72px); }
+.page-head__inner { display: grid; gap: var(--s6); align-items: center; }
+.page-head h1 { font-size: var(--fs-3xl); max-width: 16ch; }
+.page-head .lead { margin-top: var(--s4); max-width: 52ch; }
+@media (min-width: 900px) { .page-head__inner:has(> :nth-child(2)) { grid-template-columns: 1.1fr .9fr; } }
+.page-body { padding-block: clamp(56px, 8vw, 104px); }
+
 .prose { display: grid; gap: var(--s4); }
 .prose p { max-width: 62ch; }
 .prose h2 { font-size: var(--fs-xl); margin-top: var(--s5); }

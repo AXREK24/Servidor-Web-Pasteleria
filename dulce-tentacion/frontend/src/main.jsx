@@ -2,8 +2,9 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.jsx";
 // Tipografías alojadas en la propia web (sin peticiones a Google Fonts)
-import "@fontsource-variable/source-serif-4/wght.css";
-import "@fontsource-variable/libre-franklin/wght.css";
+import "@fontsource-variable/fraunces/soft.css";
+import "@fontsource-variable/fraunces/wght-italic.css"; // cursiva más ligera (45 KB frente a 76 KB)
+import "@fontsource-variable/figtree/wght.css";
 import "./styles/global.css";
 import "./styles/pages.css";
 

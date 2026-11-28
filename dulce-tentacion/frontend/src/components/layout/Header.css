@@ -7,7 +7,14 @@
 }
 .site-header.is-solid { border-bottom-color: var(--line); background: var(--cream); }
 
-.site-header__bar { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: var(--s5); }
+.announce {
+  height: var(--announce-h); display: flex; justify-content: center; align-items: center; gap: 14px;
+  background: var(--cacao); color: var(--cream); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .04em;
+}
+.announce__sep { color: var(--honey); }
+@media (max-width: 639px) { .announce__sep, .announce__more { display: none; } }
+
+.site-header__bar { height: var(--bar-h); display: flex; align-items: center; justify-content: space-between; gap: var(--s5); }
 .site-header__brand { text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
 
 .site-nav ul { display: flex; gap: clamp(16px, 2.4vw, 36px); list-style: none; }
@@ -15,13 +22,13 @@
   position: relative; display: inline-flex; align-items: center; min-height: 44px;
   font-size: var(--fs-sm); font-weight: 500; text-decoration: none; color: var(--cacao);
 }
-.site-nav__link::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 10px; height: 1.5px;
-  background: var(--rasp); transform: scaleX(0); transform-origin: left;
-  transition: transform var(--t-med) var(--ease);
+.site-nav__link {
+  padding-inline: 14px; border-radius: var(--pill);
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
-.site-nav__link:hover::after, .site-nav__link.active::after { transform: scaleX(1); }
-.site-nav__link.active { color: var(--rasp); }
+.site-nav__link:hover { background: var(--rose); }
+.site-nav__link.active { background: var(--cacao); color: var(--cream); }
+.site-nav ul { gap: 4px !important; }
 
 .site-header__actions { display: flex; align-items: center; gap: var(--s2); }
 
@@ -47,7 +54,7 @@
   .site-nav { display: none; }
   .menu-button { display: inline-grid; }
   .mobile-menu:not([hidden]) {
-    display: block; position: fixed; inset: var(--header-h) 0 0 0;
+    display: block; position: fixed; inset: var(--header-h) 0 0 0; border-top: 1px solid var(--line);
     background: var(--cream); overflow-y: auto; padding-block: var(--s6);
     animation: rise 260ms var(--ease);
   }

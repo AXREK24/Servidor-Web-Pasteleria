@@ -6,6 +6,7 @@ import { useMeta } from "../lib/hooks";
 import { dateFromToday } from "../lib/format";
 import { BUSINESS } from "../data/site";
 import Field from "../components/Field";
+import PageHead from "../components/PageHead";
 
 const EVENTS = [
   ["cumpleaños", "Cumpleaños"], ["boda", "Boda"], ["comunion", "Comunión"],
@@ -55,13 +56,14 @@ export default function Contact() {
   };
 
   return (
-    <main id="contenido" className="page-top">
-      <section className="wrap section" style={{ paddingTop: 0 }} aria-labelledby="contact-title">
-        <div className="section-head">
-          <p className="eyebrow">Contacto</p>
-          <h1 id="contact-title">Pide presupuesto para tu celebración</h1>
-          <p className="lead">Cuéntanos qué celebras y Dinamar te responde en menos de 24 horas. Para tartas de la carta puedes <Link to="/carta" className="link">encargar directamente</Link>.</p>
-        </div>
+    <main id="contenido">
+      <PageHead
+        id="contact-title"
+        eyebrow="Contacto"
+        title={<>Pide presupuesto <em>para tu celebración</em></>}
+        lead={<>Cuéntanos qué celebras y Dinamar te responde en menos de 24 horas. Para tartas de la carta puedes <Link to="/carta" className="link">encargar directamente</Link>.</>}
+      />
+      <section className="wrap page-body" aria-labelledby="contact-title">
 
         <div className="contact-layout">
           {status === "sent" ? (
