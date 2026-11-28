@@ -29,10 +29,10 @@
   .hero__main { aspect-ratio: 16 / 10; }
   .hero__text { gap: var(--s4); }
   /* En móvil los botones van justo bajo el titular para verse sin desplazarse */
-  .hero__text .btn-row { order: 2; }
+  .hero__text .btn-row { order: 2; width: 100%; }
   .hero__text .lead { order: 3; }
   .hero__facts { order: 4; }
-  .hero__text h1 { font-size: clamp(2.25rem, 1.4rem + 4.5vw, 3.25rem); }
+  .hero__text h1 { font-size: clamp(1.9rem, 1.2rem + 3.6vw, 3.25rem); max-width: 15ch; }
   .hero__stamp { right: -2%; top: -4%; width: 26%; }
 }
 
@@ -47,6 +47,20 @@
 }
 .marquee__dot { color: var(--honey); font-style: normal; font-size: .8em; }
 @keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (max-width: 639px) {
+  .hero { padding-bottom: 48px; }
+  .hero__grid { gap: var(--s5); }
+  .hero__main { aspect-ratio: 16 / 9 !important; }
+  .hero__facts li { padding: 6px 12px; }
+  .marquee { padding-block: 12px; }
+  .marquee__row > span { font-size: 1.125rem; gap: 18px; padding-right: 18px; }
+  .section-head { margin-bottom: 28px; }
+  .steps { gap: var(--s4); margin: var(--s5) 0; }
+  .steps h3, .occasion__label { font-size: 1.0625rem; }
+  .home-social__handle { font-size: 1.3rem; }
+  .contact-facts li { padding: var(--s4); }
+}
 
 /* ── Ocasiones: círculos ──────────────────────────────────── */
 .section-head--center { margin-inline: auto; text-align: center; }

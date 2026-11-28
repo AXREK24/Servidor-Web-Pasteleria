@@ -54,14 +54,15 @@
   .site-nav { display: none; }
   .menu-button { display: inline-grid; }
   .mobile-menu:not([hidden]) {
-    display: block; position: fixed; inset: var(--header-h) 0 0 0; border-top: 1px solid var(--line);
-    background: var(--cream); overflow-y: auto; padding-block: var(--s6);
+    display: block; position: fixed; inset: var(--header-h) 0 0 0; z-index: 60;  /* por encima de la página y de la barra fija */
+    border-top: 1px solid var(--line);
+    background: var(--cream); overflow-y: auto; overscroll-behavior: contain; padding-block: var(--s5);
     animation: rise 260ms var(--ease);
   }
-  .mobile-menu ul { list-style: none; margin-bottom: var(--s6); }
+  .mobile-menu ul { list-style: none; margin-bottom: var(--s5); }
   .mobile-menu li a {
-    display: flex; align-items: center; min-height: 56px;
-    font-family: var(--serif); font-size: 1.75rem; text-decoration: none;
+    display: flex; align-items: center; min-height: 52px;
+    font-family: var(--serif); font-size: 1.5rem; text-decoration: none;
     border-bottom: 1px solid var(--line);
   }
   .mobile-menu li a.active { color: var(--rasp); }

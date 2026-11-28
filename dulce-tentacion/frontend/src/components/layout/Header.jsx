@@ -29,6 +29,7 @@ export default function Header() {
   }, [menuOpen]);
 
   return (
+    <>
     <header className={`site-header${scrolled || menuOpen ? " is-solid" : ""}`}>
       <p className="announce">
         <span>Entrega gratis en Madrid a partir de 60 €</span>
@@ -70,16 +71,19 @@ export default function Header() {
           </button>
         </div>
       </div>
-
-      <div id="mobile-menu" className="mobile-menu" hidden={!menuOpen}>
-        <nav aria-label="Menú móvil" className="wrap">
-          <ul>
-            <li><NavLink to="/" end>Inicio</NavLink></li>
-            {NAV.map(item => <li key={item.to}><NavLink to={item.to}>{item.label}</NavLink></li>)}
-          </ul>
-          <Link to="/personaliza" className="btn btn--block">Diseñar mi tarta</Link>
-        </nav>
-      </div>
     </header>
+
+    {/* Fuera del <header>: en Safari (iPhone) el desenfoque de la cabecera
+        recortaba el menú y la página se pintaba por encima */}
+    <div id="mobile-menu" className="mobile-menu" hidden={!menuOpen}>
+      <nav aria-label="Menú móvil" className="wrap">
+        <ul>
+          <li><NavLink to="/" end>Inicio</NavLink></li>
+          {NAV.map(item => <li key={item.to}><NavLink to={item.to}>{item.label}</NavLink></li>)}
+        </ul>
+        <Link to="/personaliza" className="btn btn--block">Diseñar mi tarta</Link>
+      </nav>
+    </div>
+    </>
   );
 }
