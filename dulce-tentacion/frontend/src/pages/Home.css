@@ -1,0 +1,63 @@
+/* ── Hero: foto a sangre arriba, texto debajo sobre el fondo ── */
+.hero { padding-top: var(--header-h); }
+.hero__photo { aspect-ratio: auto; height: clamp(320px, 58vh, 620px); }
+@media (max-width: 639px) { .hero__photo { height: clamp(240px, 38vh, 340px); } }
+.hero__text { padding-block: clamp(32px, 5vw, 56px) clamp(56px, 8vw, 96px); display: grid; gap: var(--s5); }
+.hero__text h1 { max-width: 17ch; }
+.hero__text .lead { max-width: 52ch; }
+@media (min-width: 1000px) {
+  .hero__text { grid-template-columns: 1.15fr .85fr; column-gap: var(--s8); align-items: end; }
+  .hero__text h1 { grid-column: 1; grid-row: 1 / span 2; }
+  .hero__text .lead { grid-column: 2; }
+  .hero__facts { grid-column: 2; }
+  .hero__text .btn-row { grid-column: 1 / -1; }
+}
+.hero__facts { list-style: none; display: grid; gap: 6px; font-size: var(--fs-sm); color: var(--cacao-2); }
+.hero__facts li { padding-left: 18px; position: relative; }
+.hero__facts li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--honey); }
+.hero__facts strong { color: var(--cacao); font-weight: 600; }
+
+/* Cabecera de sección con enlace a la derecha */
+.home-head-row { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s4); }
+
+.media-link { display: block; }
+
+/* Pasos */
+.steps { list-style: none; display: grid; gap: var(--s5); margin: var(--s6) 0; }
+.steps li { display: grid; grid-template-columns: 40px 1fr; gap: var(--s4); align-items: start; }
+.steps__n {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  border: 1.5px solid var(--rasp); color: var(--rasp); font-weight: 600;
+}
+.steps h3 { font-size: 1.25rem; margin-bottom: 2px; }
+
+/* Galería */
+.gallery { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s3); }
+@media (min-width: 900px) { .gallery { grid-template-columns: repeat(3, 1fr); gap: var(--s4); } }
+
+/* Instagram como momento tipográfico */
+.home-social__handle {
+  display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap;
+  font-family: var(--serif); font-size: clamp(2rem, 1rem + 5vw, 5rem); line-height: 1.05;
+  color: var(--cream); text-decoration: none; word-break: break-word; margin-bottom: var(--s5);
+}
+.home-social__handle span {
+  background: linear-gradient(var(--honey), var(--honey)) 0 100% / 0 3px no-repeat;
+  transition: background-size 500ms var(--ease);
+}
+.home-social__handle:hover span { background-size: 100% 3px; }
+.home-social__arrow { transition: transform var(--t-med) var(--ease); }
+.home-social__handle:hover .home-social__arrow { transform: translateX(8px); }
+
+/* Opiniones */
+.reviews { list-style: none; }
+.review { display: grid; gap: var(--s4); padding: var(--s5); border: 1px solid rgba(246, 239, 230, .18); }
+.review__stars { display: flex; gap: 2px; color: var(--honey); }
+.review blockquote p { font-family: var(--serif); font-size: 1.25rem; line-height: 1.45; }
+.review__who { font-size: var(--fs-sm); color: #d8c8b6; }
+
+/* Datos de contacto */
+.contact-facts { list-style: none; display: grid; gap: var(--s5); }
+.contact-facts li { display: grid; grid-template-columns: 28px 1fr; gap: var(--s4); padding-bottom: var(--s5); border-bottom: 1px solid var(--line); }
+.contact-facts svg { color: var(--rasp); margin-top: 4px; }
+.contact-facts h3 { font-size: 1.25rem; margin-bottom: 4px; }

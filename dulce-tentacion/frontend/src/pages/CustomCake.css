@@ -1,0 +1,44 @@
+.config-intro { display: grid; gap: var(--s6); align-items: center; margin-bottom: clamp(40px, 6vw, 72px); }
+@media (min-width: 900px) { .config-intro { grid-template-columns: 1.1fr .9fr; } }
+.config-intro .lead { margin-top: var(--s4); }
+
+.config { display: grid; gap: var(--s7); align-items: start; }
+@media (min-width: 1000px) { .config { grid-template-columns: 1fr 380px; } }
+
+.config__steps { display: grid; gap: var(--s6); }
+.config-step { border: 0; display: grid; gap: var(--s3); }
+.config-step legend, .config-step__legend {
+  display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s3);
+  font-family: var(--serif); font-size: var(--fs-xl);
+}
+.config-step__n {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  font-family: var(--sans); font-size: var(--fs-sm); font-weight: 600; background: var(--cacao); color: var(--cream);
+}
+
+.config__summary {
+  position: sticky; top: calc(var(--header-h) + 24px);
+  display: grid; gap: var(--s4); padding: var(--s5); background: var(--paper); border: 1px solid var(--line);
+}
+.config__summary h2 { font-size: var(--fs-xl); }
+.config__summary dl > div { display: flex; justify-content: space-between; gap: var(--s4); padding-block: 8px; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); }
+.config__summary dt { color: var(--cacao-2); }
+.config__summary dd { text-align: right; }
+.config__price { display: flex; justify-content: space-between; align-items: baseline; }
+.config__price strong { font-family: var(--serif); font-weight: 400; font-size: 2.5rem; font-variant-numeric: tabular-nums; }
+
+@keyframes tick { from { opacity: .3; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.price-tick { display: inline-block; animation: tick 280ms var(--ease); }
+
+.config__bar { display: none; }
+@media (max-width: 999px) {
+  .config__summary { position: static; }
+  .config__bar {
+    position: fixed; inset: auto 0 0 0; z-index: 40; display: flex; justify-content: space-between; align-items: center; gap: var(--s4);
+    padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+    background: rgba(246, 239, 230, .97); backdrop-filter: blur(8px); border-top: 1px solid var(--line);
+  }
+  .config__bar > span { display: grid; line-height: 1.1; }
+  .config__bar strong { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; }
+  .config__bar .btn { white-space: nowrap; overflow-wrap: normal; }
+}

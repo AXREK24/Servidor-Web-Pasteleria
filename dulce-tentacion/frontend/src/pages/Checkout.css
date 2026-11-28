@@ -1,0 +1,29 @@
+.checkout-title { font-size: var(--fs-2xl); margin-bottom: var(--s6); }
+.checkout { display: grid; gap: var(--s7); align-items: start; }
+@media (min-width: 1000px) { .checkout { grid-template-columns: 1fr 380px; } }
+
+.checkout__form { display: grid; gap: var(--s6); }
+.checkout__block { border: 0; display: grid; gap: var(--s4); }
+.checkout__block legend { font-family: var(--serif); font-size: var(--fs-xl); margin-bottom: var(--s4); }
+
+.checkout__summary {
+  position: sticky; top: calc(var(--header-h) + 24px);
+  display: grid; gap: var(--s4); padding: var(--s5); background: var(--paper); border: 1px solid var(--line);
+}
+.checkout__summary h2 { font-size: var(--fs-xl); }
+.checkout__summary ul { list-style: none; display: grid; gap: var(--s3); }
+.checkout__summary li { display: grid; grid-template-columns: 56px 1fr auto; gap: var(--s3); align-items: center; }
+.checkout__summary li .photo { width: 56px; }
+.sum-custom { width: 56px; height: 56px; font-size: 12px; display: grid; place-items: center; text-align: center; background: var(--honey-pale); font-family: var(--serif); }
+.sum-name { font-size: var(--fs-sm); font-weight: 600; line-height: 1.3; }
+.sum-price { font-variant-numeric: tabular-nums; font-size: var(--fs-sm); }
+.checkout__summary dl > div { display: flex; justify-content: space-between; padding-block: 8px; border-top: 1px solid var(--line); font-size: var(--fs-sm); }
+.checkout__summary .sum-total { font-size: var(--fs-lg); }
+.checkout__summary .sum-total dd { font-family: var(--serif); font-size: 1.75rem; }
+
+@media (max-width: 999px) { .checkout__summary { position: static; } }
+
+/* Confirmación */
+.order-status { display: grid; gap: var(--s5); max-width: 720px; }
+.order-status dl > div { display: flex; justify-content: space-between; gap: var(--s4); padding-block: 10px; border-bottom: 1px solid var(--line); }
+.order-status dt { color: var(--cacao-2); }
