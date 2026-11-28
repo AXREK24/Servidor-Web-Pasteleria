@@ -1,0 +1,14 @@
+{
+  "name": "Dulce Tentación",
+  "short_name": "Dulce Tentación",
+  "lang": "es",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f6efe6",
+  "theme_color": "#f6efe6",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}
