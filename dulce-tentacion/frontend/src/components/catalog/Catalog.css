@@ -1,0 +1,51 @@
+/* ── Tarjeta de producto ──────────────────────────────────── */
+.product-card {
+  display: flex; flex-direction: column; background: var(--paper);
+  border: 1px solid var(--line);
+  transition: transform var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease);
+}
+.product-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+.product-card__media { position: relative; display: block; }
+.product-card__badge {
+  position: absolute; top: 14px; left: 14px; padding: 6px 12px;
+  font-size: var(--fs-xs); font-weight: 600; background: var(--cream); color: var(--cacao);
+}
+
+.product-card__body { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s5); flex: 1; }
+.product-card__cat { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--rasp); }
+.product-card__title { font-size: 1.5rem; line-height: 1.2; }
+.product-card__title a { text-decoration: none; }
+.product-card__title a:hover { color: var(--rasp); }
+.product-card__desc { font-size: var(--fs-sm); color: var(--cacao-2); }
+.product-card__allergens { font-size: var(--fs-xs); color: var(--cacao-2); border-top: 1px dashed var(--line); padding-top: var(--s3); }
+
+.product-card__buy { display: flex; align-items: center; gap: var(--s3); margin-top: auto; padding-top: var(--s2); }
+.product-card__size { flex: 1; }
+.product-card__size .input { min-height: 44px; padding-block: 8px; font-size: var(--fs-sm); }
+.product-card__single { flex: 1; font-size: var(--fs-sm); color: var(--cacao-2); }
+.product-card__price { font-family: var(--serif); font-size: 1.5rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.add-btn.is-added { --bg: var(--ok); --bd: var(--ok); }
+.add-btn svg { transition: transform var(--t-med) var(--ease); }
+.add-btn:hover svg { transform: rotate(90deg); }
+.add-btn.is-added svg { transform: none; }
+
+/* ── Filtros ──────────────────────────────────────────────── */
+.filters { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s6); list-style: none; }
+.filter {
+  min-height: 44px; padding: 8px 18px; border: 1.5px solid var(--line); border-radius: 999px;
+  font-size: var(--fs-sm); font-weight: 500; background: var(--paper);
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.filter:hover { border-color: var(--cacao); }
+.filter:active { transform: scale(.97); }
+.filter[aria-pressed="true"] { background: var(--cacao); border-color: var(--cacao); color: var(--cream); }
+.filter__count { opacity: .7; margin-left: 4px; font-variant-numeric: tabular-nums; }
+
+.catalog-status { padding: var(--s7) 0; text-align: center; color: var(--cacao-2); }
+
+/* Esqueleto mientras carga */
+.skeleton { background: linear-gradient(90deg, var(--sand) 0%, #f3e9dc 50%, var(--sand) 100%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+.skeleton-card { aspect-ratio: 4 / 7; }
+@keyframes shimmer { to { background-position: -200% 0; } }

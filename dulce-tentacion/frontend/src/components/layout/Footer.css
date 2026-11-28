@@ -1,0 +1,27 @@
+.site-footer { background: var(--cacao); color: var(--cream); padding-block: clamp(56px, 8vw, 96px) var(--s6); }
+.site-footer .link { color: var(--cream); font-weight: 400; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.site-footer .link:hover { color: #fff; }
+
+.site-footer__top { display: grid; gap: var(--s7); }
+@media (min-width: 900px) { .site-footer__top { grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: var(--s6); } }
+
+.site-footer__brand p { margin: var(--s4) 0 var(--s5); color: #d8c8b6; max-width: 30ch; }
+.site-footer__col h2 {
+  font-family: var(--sans); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--honey); margin-bottom: var(--s3);
+}
+.site-footer__col ul { list-style: none; }
+
+.hours div { display: flex; justify-content: space-between; gap: var(--s4); padding: 10px 0; border-bottom: 1px solid rgba(246, 239, 230, .14); font-size: var(--fs-sm); }
+.hours dt { color: #d8c8b6; }
+.hours dd { font-variant-numeric: tabular-nums; }
+
+.site-footer__legal {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s3);
+  margin-top: var(--s8); padding-top: var(--s5); border-top: 1px solid rgba(246, 239, 230, .14);
+  font-size: var(--fs-xs); color: #d8c8b6;
+}
+.site-footer__legal ul { display: flex; gap: var(--s5); list-style: none; }
+
+/* Hueco para la barra fija del móvil */
+@media (max-width: 899px) { .site-footer { padding-bottom: calc(var(--s6) + 72px); } }
