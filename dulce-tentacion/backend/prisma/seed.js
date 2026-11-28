@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Seed — carta inicial de Dulce Tentación
  * ─────────────────────────────────────────────────────────────
  * Ejecutar:  npm run db:seed   (idempotente: upsert por slug)
@@ -25,7 +25,7 @@ const PRODUCTS = [
     description: "Bizcocho de vainilla con mermelada de frambuesa y nata montada, cubierto de buttercream liso y flores frescas de temporada. Le ponemos tu nombre o una dedicatoria corta sin coste.",
     ingredients: "Harina de trigo, huevo, mantequilla, azúcar, vainilla, frambuesa, nata, flores comestibles de temporada",
     allergens: "gluten,huevo,leche",
-    photo: "tarta-flores-silvestres", isFeatured: true, badge: "La más pedida",
+    photo: "tarta-flores-silvestres", badge: "La más pedida",
     sizes: sizes(["8 raciones", 75], ["12 raciones", 110], ["16 raciones", 145]),
   },
   {
@@ -52,7 +52,7 @@ const PRODUCTS = [
     description: "Cremosa por dentro y tostada por fuera, sobre base de galleta. Se sirve con frambuesas, arándanos y fresas frescas.",
     ingredients: "Queso crema, nata, huevo, azúcar, galleta (harina de trigo, mantequilla), frutos rojos",
     allergens: "gluten,huevo,leche",
-    photo: "tarta-queso-frutos-rojos",
+    photo: "tarta-queso-frutos-rojos", isFeatured: true,
     sizes: sizes(["8 raciones", 38], ["12 raciones", 52]),
   },
   {
@@ -61,7 +61,7 @@ const PRODUCTS = [
     description: "De dos a tres pisos, con flores naturales o de azúcar y los sabores que elijáis en la prueba. Incluye una reunión de diseño y la entrega y montaje en el lugar del banquete.",
     ingredients: "Según los sabores elegidos en la prueba de diseño",
     allergens: "gluten,huevo,leche",
-    photo: "tartas-boda", isFeatured: true, badge: "Con prueba de sabores",
+    photo: "tartas-boda", badge: "Con prueba de sabores",
     sizes: sizes(["25 raciones", 220], ["40 raciones", 320], ["60 raciones", 450]),
   },
   {
@@ -97,7 +97,7 @@ const PRODUCTS = [
     description: "Galletas de mantequilla y especias decoradas a mano con glasa. Hacemos las formas y colores de tu celebración, con nombres incluidos.",
     ingredients: "Harina de trigo, mantequilla, azúcar, huevo, miel, jengibre, canela, azúcar glas",
     allergens: "gluten,huevo,leche",
-    photo: "galletas-jengibre",
+    photo: "galletas-jengibre", isFeatured: true,
     sizes: sizes(["Docena", 24], ["Dos docenas", 44]),
   },
   {
