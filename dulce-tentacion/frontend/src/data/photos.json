@@ -1,0 +1,184 @@
+{
+  "tarta-flores-silvestres": {
+    "width": 3840,
+    "height": 2555,
+    "alt": "Tarta blanca decorada con flores frescas y mariposas de papel sobre un soporte de cristal",
+    "focus": "50% 55%",
+    "srcset": "/img/tarta-flores-silvestres-640.webp 640w, /img/tarta-flores-silvestres-960.webp 960w, /img/tarta-flores-silvestres-1440.webp 1440w, /img/tarta-flores-silvestres-2000.webp 2000w",
+    "src": "/img/tarta-flores-silvestres-960.webp",
+    "credit": {
+      "by": "Shixart1985",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:A_stunning_cake_adorned_with_fresh_flowers_and_colorful_butterflies_stands_elegantly_at_a_spring_gathering.jpg"
+    }
+  },
+  "tarta-fresas-nata": {
+    "width": 3840,
+    "height": 2743,
+    "alt": "Tarta de capas con nata y fresas enteras sobre mármol blanco",
+    "focus": "50% 50%",
+    "srcset": "/img/tarta-fresas-nata-480.webp 480w, /img/tarta-fresas-nata-800.webp 800w, /img/tarta-fresas-nata-1200.webp 1200w, /img/tarta-fresas-nata-1600.webp 1600w",
+    "src": "/img/tarta-fresas-nata-800.webp",
+    "credit": {
+      "by": "Karl Thomas Moore",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Strawberry_Cake_I.jpg"
+    }
+  },
+  "porcion-tarta-cacao": {
+    "width": 3840,
+    "height": 2612,
+    "alt": "Porción de tarta de capas de cacao y crema con hilos de chocolate en un plato blanco",
+    "focus": "50% 50%",
+    "srcset": "/img/porcion-tarta-cacao-480.webp 480w, /img/porcion-tarta-cacao-800.webp 800w, /img/porcion-tarta-cacao-1200.webp 1200w, /img/porcion-tarta-cacao-1600.webp 1600w",
+    "src": "/img/porcion-tarta-cacao-800.webp",
+    "credit": {
+      "by": "Daria Yakovleva Minor edits made by Subsidiary account",
+      "licence": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Piece_of_chocolate_cake_on_a_white_plate_decorated_with_chocolate_sauce.jpg"
+    }
+  },
+  "cupcakes-frambuesa": {
+    "width": 3840,
+    "height": 2880,
+    "alt": "Cupcakes con crema de frambuesa rosa en espiral",
+    "focus": "50% 50%",
+    "srcset": "/img/cupcakes-frambuesa-480.webp 480w, /img/cupcakes-frambuesa-800.webp 800w, /img/cupcakes-frambuesa-1200.webp 1200w, /img/cupcakes-frambuesa-1600.webp 1600w",
+    "src": "/img/cupcakes-frambuesa-800.webp",
+    "credit": {
+      "by": "Jess Watters",
+      "licence": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Pink_Cupcakes.jpg"
+    }
+  },
+  "macarons-caramelo": {
+    "width": 3840,
+    "height": 2880,
+    "alt": "Macarons de almendra rellenos de caramelo en un plato blanco sobre madera",
+    "focus": "50% 50%",
+    "srcset": "/img/macarons-caramelo-480.webp 480w, /img/macarons-caramelo-800.webp 800w, /img/macarons-caramelo-1200.webp 1200w, /img/macarons-caramelo-1600.webp 1600w",
+    "src": "/img/macarons-caramelo-800.webp",
+    "credit": {
+      "by": "Shisma ( talk )",
+      "licence": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:French_macaroons.jpg"
+    }
+  },
+  "macarons-colores": {
+    "width": 2592,
+    "height": 1936,
+    "alt": "Montaña de macarons de colores: pistacho, frambuesa, chocolate y vainilla",
+    "focus": "50% 50%",
+    "srcset": "/img/macarons-colores-480.webp 480w, /img/macarons-colores-800.webp 800w, /img/macarons-colores-1200.webp 1200w, /img/macarons-colores-1600.webp 1600w",
+    "src": "/img/macarons-colores-800.webp",
+    "credit": {
+      "by": "Nicolas Halftermeyer",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Macarons,_French_made_mini_cakes.JPG"
+    }
+  },
+  "galletas-jengibre": {
+    "width": 3840,
+    "height": 2002,
+    "alt": "Galletas de jengibre decoradas con glasa sobre una tabla de madera",
+    "focus": "50% 50%",
+    "srcset": "/img/galletas-jengibre-480.webp 480w, /img/galletas-jengibre-800.webp 800w, /img/galletas-jengibre-1200.webp 1200w, /img/galletas-jengibre-1600.webp 1600w",
+    "src": "/img/galletas-jengibre-800.webp",
+    "credit": {
+      "by": "GutMaze",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Gingerbread_Cookies_on_Table.jpg"
+    }
+  },
+  "tarta-queso-frutos-rojos": {
+    "width": 3071,
+    "height": 2426,
+    "alt": "Porción de tarta de queso al horno con frambuesas, arándanos y fresa",
+    "focus": "50% 50%",
+    "srcset": "/img/tarta-queso-frutos-rojos-480.webp 480w, /img/tarta-queso-frutos-rojos-800.webp 800w, /img/tarta-queso-frutos-rojos-1200.webp 1200w, /img/tarta-queso-frutos-rojos-1600.webp 1600w",
+    "src": "/img/tarta-queso-frutos-rojos-800.webp",
+    "credit": {
+      "by": "zingyyellow",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Baked_cheesecake_with_raspberries_and_blueberries.jpg"
+    }
+  },
+  "rollos-canela": {
+    "width": 3840,
+    "height": 2543,
+    "alt": "Bandeja de rollos de canela recién horneados con glaseado de queso",
+    "focus": "50% 50%",
+    "srcset": "/img/rollos-canela-480.webp 480w, /img/rollos-canela-800.webp 800w, /img/rollos-canela-1200.webp 1200w, /img/rollos-canela-1600.webp 1600w",
+    "src": "/img/rollos-canela-800.webp",
+    "credit": {
+      "by": "Pannet",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Homemade_Cinnamon_rolls_01.jpg"
+    }
+  },
+  "manga-pastelera": {
+    "width": 1889,
+    "height": 1465,
+    "alt": "Mano decorando con manga pastelera el lateral de una tarta blanca",
+    "focus": "50% 50%",
+    "srcset": "/img/manga-pastelera-480.webp 480w, /img/manga-pastelera-800.webp 800w, /img/manga-pastelera-1200.webp 1200w, /img/manga-pastelera-1600.webp 1600w",
+    "src": "/img/manga-pastelera-800.webp",
+    "credit": {
+      "by": "Michael Prudhomme, CakesMadeEasy.com",
+      "licence": "CC BY 2.5",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:Piping_buttercream_onto_cake.JPG"
+    }
+  },
+  "obrador-masa": {
+    "width": 3840,
+    "height": 2563,
+    "alt": "Manos trabajando la masa sobre la mesa del obrador junto a una bandeja de bollos",
+    "focus": "50% 50%",
+    "srcset": "/img/obrador-masa-480.webp 480w, /img/obrador-masa-800.webp 800w, /img/obrador-masa-1200.webp 1200w, /img/obrador-masa-1600.webp 1600w",
+    "src": "/img/obrador-masa-800.webp",
+    "credit": {
+      "by": "Shixart1985",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Chef_woriking_with_pastry_dough.jpg"
+    }
+  },
+  "tartas-boda": {
+    "width": 3000,
+    "height": 1996,
+    "alt": "Tres tartas blancas de boda con rosas naturales en una mesa de celebración",
+    "focus": "50% 50%",
+    "srcset": "/img/tartas-boda-480.webp 480w, /img/tartas-boda-800.webp 800w, /img/tartas-boda-1200.webp 1200w, /img/tartas-boda-1600.webp 1600w",
+    "src": "/img/tartas-boda-800.webp",
+    "credit": {
+      "by": "Kimberly Vardeman",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Three_of_white_wedding_cakes_2.jpg"
+    }
+  },
+  "trufas-chocolate": {
+    "width": 2177,
+    "height": 2189,
+    "alt": "Caja de trufas de chocolate negro, con leche y blanco",
+    "focus": "50% 50%",
+    "srcset": "/img/trufas-chocolate-480.webp 480w, /img/trufas-chocolate-800.webp 800w, /img/trufas-chocolate-1200.webp 1200w, /img/trufas-chocolate-1600.webp 1600w",
+    "src": "/img/trufas-chocolate-800.webp",
+    "credit": {
+      "by": "Off-shell",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Chocolate_truffles_2.jpg"
+    }
+  }
+}
