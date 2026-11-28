@@ -10,7 +10,8 @@
     "db:deploy": "prisma migrate deploy",
     "db:studio": "prisma studio",
     "db:generate": "prisma generate",
-    "db:seed": "node prisma/seed.js"
+    "db:seed": "node prisma/seed.js",
+    "setup": "node scripts/setup.mjs && prisma migrate deploy && prisma generate && node prisma/seed.js"
   },
   "dependencies": {
     "@prisma/client": "5.22.0",
@@ -26,5 +27,8 @@
   "devDependencies": {
     "nodemon": "^3.1.7",
     "prisma": "5.22.0"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
   }
 }
