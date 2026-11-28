@@ -27,9 +27,9 @@ export default function Footer() {
           <div className="site-footer__col">
             <h2>Encargos</h2>
             <ul>
-              <li><a href={BUSINESS.whatsapp} className="link" target="_blank" rel="noopener noreferrer"><MessageCircle size={16} aria-hidden="true" /> WhatsApp {BUSINESS.phoneDisplay}</a></li>
-              <li><a href={BUSINESS.phoneHref} className="link"><Phone size={16} aria-hidden="true" /> Llamar</a></li>
-              <li><a href={BUSINESS.instagramUrl} className="link" target="_blank" rel="noopener noreferrer"><Instagram size={16} aria-hidden="true" /> {BUSINESS.instagram}</a></li>
+              <li><a href={BUSINESS.whatsapp} className="link" target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${BUSINESS.phoneDisplay}`}><MessageCircle size={16} aria-hidden="true" /> WhatsApp</a></li>
+              <li><a href={BUSINESS.phoneHref} className="link" aria-label={`Llamar al ${BUSINESS.phoneDisplay}`}><Phone size={16} aria-hidden="true" /> {BUSINESS.phoneDisplay}</a></li>
+              <li><a href={BUSINESS.instagramUrl} className="link" target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${BUSINESS.instagram}`}><Instagram size={16} aria-hidden="true" /> Instagram</a></li>
             </ul>
           </div>
 

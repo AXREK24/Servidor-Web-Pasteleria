@@ -19,6 +19,8 @@ export const BUSINESS = {
   whatsapp: "https://wa.me/34624453805",
   whatsappOrder: "https://wa.me/34624453805?text=Hola%20Dinamar%2C%20quiero%20encargar%20una%20tarta",
   instagram: "@dulcetentacionbakery_madrid",
+  // Para mostrar: un espacio invisible tras «_» deja partir la línea ahí en móvil
+  instagramDisplay: "@dulcetentacionbakery_​madrid",
   instagramUrl: "https://www.instagram.com/dulcetentacionbakery_madrid",
   area: "Madrid y Comunidad de Madrid",
   hours: [

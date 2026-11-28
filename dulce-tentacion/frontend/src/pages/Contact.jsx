@@ -116,7 +116,7 @@ export default function Contact() {
             <p className="muted" style={{ marginBottom: 24 }}>Escribe a Dinamar por WhatsApp o por mensaje directo en Instagram. Lunes a sábado, de 9:00 a 20:00.</p>
             <div className="btn-row" style={{ flexDirection: "column", alignItems: "stretch" }}>
               <a href={BUSINESS.whatsappOrder} className="btn" target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden="true" /> WhatsApp {BUSINESS.phoneDisplay}</a>
-              <a href={BUSINESS.instagramUrl} className="btn btn--ghost" target="_blank" rel="noopener noreferrer">Instagram {BUSINESS.instagram}</a>
+              <a href={BUSINESS.instagramUrl} className="btn btn--ghost" target="_blank" rel="noopener noreferrer">Instagram {BUSINESS.instagramDisplay}</a>
             </div>
           </aside>
         </div>

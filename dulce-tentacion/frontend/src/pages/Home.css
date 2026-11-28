@@ -55,8 +55,8 @@
 .occasion { display: grid; gap: var(--s4); justify-items: center; text-decoration: none; }
 .occasion .photo { width: 100%; border: 6px solid var(--paper); box-shadow: 0 0 0 1.5px var(--line); transition: box-shadow var(--t-med) var(--ease), transform var(--t-med) var(--ease); }
 .occasion:hover .photo { box-shadow: 0 0 0 2px var(--rasp); transform: translateY(-3px); }
-.occasion__label { display: inline-flex; align-items: center; gap: 6px; font-family: var(--serif); font-size: 1.375rem; font-weight: 520; }
-.occasion__label svg { transition: transform var(--t-med) var(--ease); color: var(--rasp); }
+.occasion__label { display: block; text-align: center; font-family: var(--serif); font-size: clamp(1.125rem, 1rem + .6vw, 1.375rem); font-weight: 520; line-height: 1.25; }
+.occasion__label svg { display: inline-block; vertical-align: -2px; margin-left: 4px; transition: transform var(--t-med) var(--ease); color: var(--rasp); }
 .occasion:hover .occasion__label svg { transform: translateX(4px); }
 
 /* Cabecera de sección con botón a la derecha */
@@ -73,7 +73,10 @@
   box-shadow: 0 10px 24px -10px rgba(46, 31, 24, .5);
 }
 .price-sticker strong { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; }
-@media (max-width: 639px) { .price-sticker { right: 8px; width: 104px; height: 104px; } }
+@media (max-width: 639px) {
+  .price-sticker { right: 8px; bottom: -14px; width: 96px; height: 96px; font-size: 11px; }
+  .price-sticker strong { font-size: .95rem; }
+}
 
 .steps { list-style: none; display: grid; gap: var(--s5); margin: var(--s6) 0; }
 .steps li { display: grid; grid-template-columns: 44px 1fr; gap: var(--s4); align-items: start; }

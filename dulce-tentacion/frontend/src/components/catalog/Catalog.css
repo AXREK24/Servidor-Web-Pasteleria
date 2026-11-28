@@ -28,6 +28,24 @@
 .product-card__single { flex: 1; font-size: var(--fs-sm); color: var(--cacao-2); }
 .product-card__price { font-family: var(--serif); font-size: 1.5rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
+/* ── Tarjeta compacta en móvil: 2 columnas ───────────────── */
+.product-card__compact { display: none; }
+@media (max-width: 639px) {
+  .grid:has(> .product-card), .grid:has(> .skeleton-card) { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .product-card { padding: 6px; border-radius: 20px; }
+  .product-card__media .photo { aspect-ratio: 1; border-radius: 15px; }
+  .product-card__badge { top: 8px; left: 8px; padding: 4px 9px; font-size: 10.5px; }
+  .product-card__body { padding: 12px 6px 6px; gap: 6px; }
+  .product-card__cat { font-size: 10.5px; letter-spacing: .1em; }
+  .product-card__title { font-size: 1.125rem; line-height: 1.2; }
+  .product-card__desc, .product-card__allergens, .product-card__buy, .product-card .add-btn { display: none; }
+  .product-card__compact { display: grid; gap: 8px; margin-top: auto; }
+  .product-card__from { font-size: var(--fs-xs); color: var(--cacao-2); }
+  .product-card__from strong { font-family: var(--serif); font-size: 1.25rem; font-weight: 520; color: var(--cacao); }
+  .product-card__compact .btn { min-height: 44px; padding-inline: 12px; }
+  .skeleton-card { aspect-ratio: 3 / 5; }
+}
+
 .add-btn.is-added { --bg: var(--ok); --bd: var(--ok); }
 .add-btn svg { transition: transform var(--t-med) var(--ease); }
 .add-btn:hover svg { transform: rotate(90deg); }

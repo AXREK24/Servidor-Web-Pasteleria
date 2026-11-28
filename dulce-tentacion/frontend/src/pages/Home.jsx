@@ -48,7 +48,7 @@ function Reviews() {
           </Reveal>
           <a href={BUSINESS.instagramUrl} target="_blank" rel="noopener noreferrer" className="home-social__handle">
             <Instagram size={34} strokeWidth={1.5} aria-hidden="true" />
-            <span>{BUSINESS.instagram}</span>
+            <span>{BUSINESS.instagramDisplay}</span>
             <ArrowUpRight className="home-social__arrow" size={34} strokeWidth={1.5} aria-hidden="true" />
           </a>
         </div>
@@ -226,7 +226,7 @@ export default function Home() {
           <ul className="contact-facts">
             <li><MapPin size={22} strokeWidth={1.6} aria-hidden="true" /><div><h3>Zona de entrega</h3><p className="muted">Madrid capital y el resto de la Comunidad de Madrid. Recogida en el obrador con cita.</p></div></li>
             <li><Clock size={22} strokeWidth={1.6} aria-hidden="true" /><div><h3>Horario de encargos</h3><p className="muted">Lunes a sábado, de 9:00 a 20:00.</p></div></li>
-            <li><Instagram size={22} strokeWidth={1.6} aria-hidden="true" /><div><h3>Instagram</h3><p><a className="link" href={BUSINESS.instagramUrl} target="_blank" rel="noopener noreferrer">{BUSINESS.instagram}</a></p></div></li>
+            <li><Instagram size={22} strokeWidth={1.6} aria-hidden="true" /><div><h3>Instagram</h3><p><a className="link" href={BUSINESS.instagramUrl} target="_blank" rel="noopener noreferrer">{BUSINESS.instagramDisplay}</a></p></div></li>
           </ul>
         </div>
       </section>

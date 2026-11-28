@@ -7,7 +7,7 @@ import Photo from "../Photo";
 import "./Catalog.css";
 
 /** Tarjeta de la carta: foto grande, descripción, alérgenos y selector de tamaño. */
-export default function ProductCard({ product, headingLevel = 3 }) {
+export default function ProductCard({ product, headingLevel = 3, priority = false }) {
   const { add } = useCart();
   const [sizeLabel, setSizeLabel] = useState(product.sizes[0]?.label);
   const [added, setAdded] = useState(false);
@@ -30,7 +30,7 @@ export default function ProductCard({ product, headingLevel = 3 }) {
   return (
     <article className="product-card">
       <Link to={`/carta/${product.slug}`} className="product-card__media" tabIndex={-1} aria-hidden="true">
-        <Photo name={product.photo} ratio="4x5" zoom sizes="(min-width: 900px) 33vw, (min-width: 640px) 50vw, 100vw" />
+        <Photo name={product.photo} ratio="4x5" zoom priority={priority} sizes="(min-width: 900px) 33vw, (min-width: 640px) 50vw, 50vw" />
         {product.badge && <span className="product-card__badge">{product.badge}</span>}
       </Link>
 
@@ -65,6 +65,12 @@ export default function ProductCard({ product, headingLevel = 3 }) {
         <button type="button" className={`btn btn--block add-btn${added ? " is-added" : ""}`} onClick={onAdd}>
           {added ? <><Check size={18} aria-hidden="true" /> Añadida</> : <><Plus size={18} aria-hidden="true" /> Añadir al encargo</>}
         </button>
+
+        {/* Móvil: tarjeta compacta; tamaño, alérgenos y descripción en la ficha */}
+        <div className="product-card__compact">
+          <p className="product-card__from">desde <strong>{euro(product.basePrice)}</strong></p>
+          <Link to={`/carta/${product.slug}`} className="btn btn--sm btn--block" aria-label={`Elegir tamaño de ${product.name}`}>Elegir</Link>
+        </div>
       </div>
     </article>
   );

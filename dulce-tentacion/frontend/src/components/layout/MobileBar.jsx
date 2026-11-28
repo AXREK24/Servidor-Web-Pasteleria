@@ -7,7 +7,8 @@ import { BUSINESS } from "../../data/site";
 
 export default function MobileBar() {
   const { pathname } = useLocation();
-  if (["/admin", "/encargo", "/personaliza"].some(p => pathname.startsWith(p))) return null;
+  // Páginas con su propia barra de acción (configurador, ficha, encargo) o el panel
+  if (["/admin", "/encargo", "/personaliza", "/carta/"].some(p => pathname.startsWith(p))) return null;
   return (
     <div className="mobile-bar">
       <a href={BUSINESS.whatsappOrder} className="btn btn--ghost" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp">

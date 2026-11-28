@@ -44,7 +44,7 @@ export default function Catalog() {
         <div className="grid grid--3" aria-busy={list.loading}>
           {list.loading && !list.data
             ? Array.from({ length: 6 }, (_, i) => <div key={i} className="skeleton skeleton-card" aria-hidden="true" />)
-            : list.data?.products.map(p => <ProductCard key={p.slug} product={p} headingLevel={2} />)}
+            : list.data?.products.map((p, i) => <ProductCard key={p.slug} product={p} headingLevel={2} priority={i < 2} />)}
         </div>
 
         {list.data?.products.length === 0 && <p className="catalog-status">No hay productos en esta categoría ahora mismo.</p>}

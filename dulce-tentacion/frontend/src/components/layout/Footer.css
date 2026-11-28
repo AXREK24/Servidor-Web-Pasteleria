@@ -1,8 +1,12 @@
 .site-footer { background: var(--cacao); color: var(--cream); padding-block: clamp(56px, 8vw, 96px) var(--s6); }
-.site-footer .link { color: var(--cream); font-weight: 400; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.site-footer .link { color: var(--cream); font-weight: 400; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; white-space: nowrap; }
 .site-footer .link:hover { color: #fff; }
 
 .site-footer__top { display: grid; gap: var(--s7); }
+@media (min-width: 360px) and (max-width: 899px) {
+  .site-footer__top { grid-template-columns: 1fr 1fr; gap: var(--s6) var(--s5); }
+  .site-footer__brand, .site-footer__top > .site-footer__col:last-child { grid-column: 1 / -1; }
+}
 @media (min-width: 900px) { .site-footer__top { grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: var(--s6); } }
 
 .site-footer__brand p { margin: var(--s4) 0 var(--s5); color: #d8c8b6; max-width: 30ch; }
