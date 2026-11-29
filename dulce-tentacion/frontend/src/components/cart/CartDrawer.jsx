@@ -1,150 +1,100 @@
-/**
- * CartDrawer — panel lateral del carrito
- */
-
-import { X, CreditCard } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
+import { Minus, Plus, Trash2, X } from "lucide-react";
 import { useCart } from "../../context/CartContext";
-import { LogoMark } from "../ui/Illustrations";
-import Button from "../ui/Button";
-import CartItem from "./CartItem";
+import { euro } from "../../lib/format";
+import Photo from "../Photo";
+import "./Cart.css";
 
-const SHIPPING_FREE_FROM = 60;
-const SHIPPING_COST      = 6;
+export default function CartDrawer() {
+  const { lines, open, setOpen, subtotal, setQuantity, remove } = useCart();
+  const panelRef = useRef(null);
+  const returnFocus = useRef(null);
 
-export default function CartDrawer({ setPage }) {
-  const { cart, dispatch, open, setOpen, total, count } = useCart();
-
-  if (!open) return null;
-
-  const shipping = total >= SHIPPING_FREE_FROM ? 0 : SHIPPING_COST;
+  useEffect(() => {
+    if (!open) return undefined;
+    returnFocus.current = document.activeElement;
+    panelRef.current?.focus();
+    const onKey = e => {
+      if (e.key === "Escape") setOpen(false);
+      // Mantener el foco dentro del panel
+      if (e.key === "Tab" && panelRef.current) {
+        const f = panelRef.current.querySelectorAll("a, button, input, [tabindex]:not([tabindex='-1'])");
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+      returnFocus.current?.focus?.();
+    };
+  }, [open, setOpen]);
 
   return (
-    <>
-      <div
-        onClick={() => setOpen(false)}
-        style={{
-          position: "fixed", inset: 0,
-          background: "rgba(24, 40, 28, 0.45)",
-          zIndex: 1100, animation: "fadeIn 0.3s",
-        }}
-      />
+    <div className={`drawer${open ? " is-open" : ""}`} aria-hidden={!open} inert={open ? undefined : ""}>
+      <div className="drawer__scrim" onClick={() => setOpen(false)} />
       <aside
-        style={{
-          position: "fixed", top: 0, right: 0, bottom: 0,
-          width: "min(400px, 92vw)",
-          background: "var(--linen)",
-          zIndex: 1101,
-          display: "flex", flexDirection: "column",
-          animation: "slideR 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
-          boxShadow: "-16px 0 48px rgba(24, 40, 28, 0.1)",
-        }}
+        ref={panelRef}
+        className="drawer__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="drawer-title"
+        tabIndex={-1}
       >
-        {/* Header */}
-        <div
-          style={{
-            padding: "18px 22px",
-            borderBottom: "1px solid var(--border)",
-            display: "flex", justifyContent: "space-between", alignItems: "center",
-            background: "var(--cream)",
-          }}
-        >
-          <div>
-            <h3 style={{
-              fontFamily: "'DM Serif Display', serif",
-              fontSize: 20, color: "var(--ink)",
-            }}>
-              Tu encargo
-            </h3>
-            <p className="sans" style={{ fontSize: 11.5, color: "var(--gold)", marginTop: 1 }}>
-              {count} {count === 1 ? "tarta" : "tartas"}
-            </p>
-          </div>
-          <button onClick={() => setOpen(false)} aria-label="Cerrar carrito">
-            <X size={18} color="var(--ink)" strokeWidth={1.5} />
+        <div className="drawer__head">
+          <h2 id="drawer-title">Tu encargo</h2>
+          <button type="button" className="icon-btn" onClick={() => setOpen(false)} aria-label="Cerrar encargo">
+            <X size={22} strokeWidth={1.6} />
           </button>
         </div>
 
-        {/* Items */}
-        <div style={{ flex: 1, overflowY: "auto", padding: "14px 22px" }}>
-          {cart.length === 0 ? (
-            <div style={{ textAlign: "center", padding: "52px 16px" }}>
-              <LogoMark size={44} color="var(--parchment)" />
-              <p style={{
-                fontFamily: "'DM Serif Display', serif",
-                fontSize: 17, color: "var(--ink)", marginTop: 14,
-              }}>
-                Tu carrito está vacío
-              </p>
-              <p className="sans" style={{ fontSize: 12.5, color: "var(--dust)", marginTop: 6 }}>
-                Explora el catálogo y añade tus tartas
-              </p>
+        {lines.length === 0 ? (
+          <div className="drawer__empty">
+            <p className="lead">Todavía no has añadido nada.</p>
+            <div className="btn-row">
+              <Link to="/carta" className="btn" onClick={() => setOpen(false)}>Ver la carta</Link>
+              <Link to="/personaliza" className="btn btn--ghost" onClick={() => setOpen(false)}>Diseñar mi tarta</Link>
             </div>
-          ) : (
-            cart.map(item => <CartItem key={item._key} item={item} />)
-          )}
-        </div>
-
-        {/* Footer */}
-        {cart.length > 0 && (
-          <div
-            style={{
-              padding: "16px 22px",
-              borderTop: "1px solid var(--border)",
-              background: "var(--cream)",
-            }}
-          >
-            <div className="sans" style={{
-              display: "flex", justifyContent: "space-between",
-              fontSize: 12.5, color: "var(--dust)", marginBottom: 5,
-            }}>
-              <span>Subtotal</span>
-              <span>{total.toFixed(2)}€</span>
-            </div>
-            <div className="sans" style={{
-              display: "flex", justifyContent: "space-between",
-              fontSize: 12.5, color: "var(--dust)", marginBottom: 12,
-            }}>
-              <span>Envío Madrid</span>
-              <span style={{ color: shipping === 0 ? "var(--success)" : undefined }}>
-                {shipping === 0 ? "Gratuito" : `${shipping}€`}
-              </span>
-            </div>
-            <div style={{
-              display: "flex", justifyContent: "space-between",
-              alignItems: "center", marginBottom: 14,
-            }}>
-              <span style={{ fontFamily: "'DM Serif Display', serif", fontSize: 14 }}>
-                Total
-              </span>
-              <span style={{ fontFamily: "'DM Serif Display', serif", fontSize: 22 }}>
-                {(total + shipping).toFixed(2)}€
-              </span>
-            </div>
-            <Button
-              variant="dark"
-              full
-              onClick={() => {
-                setOpen(false);
-                setPage("checkout");
-                window.scrollTo(0, 0);
-              }}
-            >
-              <CreditCard size={15} strokeWidth={1.5} /> Confirmar encargo
-            </Button>
-            <button
-              onClick={() => dispatch({ type: "CLEAR" })}
-              className="sans"
-              style={{
-                width: "100%",
-                fontSize: 12, color: "var(--dust)",
-                marginTop: 8, padding: "6px 0",
-              }}
-            >
-              Vaciar carrito
-            </button>
           </div>
+        ) : (
+          <>
+            <ul className="cart-lines">
+              {lines.map(l => (
+                <li key={l.key} className="cart-line">
+                  {l.photo ? <Photo name={l.photo} ratio="1x1" sizes="72px" className="cart-line__img" /> : <div className="cart-line__img cart-line__img--custom" aria-hidden="true">A medida</div>}
+                  <div className="cart-line__body">
+                    <p className="cart-line__name">{l.name}</p>
+                    <p className="small muted">{l.sizeLabel}</p>
+                    {l.summary && <p className="cart-line__summary">{l.summary}</p>}
+                    {l.note && <p className="cart-line__summary">Nota: {l.note}</p>}
+                    <div className="cart-line__row">
+                      <div className="qty" role="group" aria-label={`Cantidad de ${l.name}`}>
+                        <button type="button" onClick={() => setQuantity(l.key, l.quantity - 1)} disabled={l.quantity <= 1} aria-label="Quitar uno"><Minus size={14} /></button>
+                        <span aria-live="polite">{l.quantity}</span>
+                        <button type="button" onClick={() => setQuantity(l.key, l.quantity + 1)} aria-label="Añadir uno"><Plus size={14} /></button>
+                      </div>
+                      <span className="cart-line__price">{euro(l.unitPrice * l.quantity)}</span>
+                      <button type="button" className="icon-btn" onClick={() => remove(l.key)} aria-label={`Quitar ${l.name} del encargo`}>
+                        <Trash2 size={17} strokeWidth={1.6} />
+                      </button>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="drawer__foot">
+              <div className="drawer__total"><span>Subtotal</span><strong>{euro(subtotal)}</strong></div>
+              <p className="small muted">La entrega se calcula en el siguiente paso. Recoger en el obrador es gratis.</p>
+              <Link to="/encargo" className="btn btn--block" onClick={() => setOpen(false)}>Confirmar encargo</Link>
+            </div>
+          </>
         )}
       </aside>
-    </>
+    </div>
   );
 }

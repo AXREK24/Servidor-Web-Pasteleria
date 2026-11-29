@@ -7,3 +7,8 @@ dist-ssr/
 *.log
 .DS_Store
 .vite/
+
+# Herramientas locales
+.taste-skill/
+scripts/originals/
+.lighthouse/

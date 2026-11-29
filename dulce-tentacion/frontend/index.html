@@ -1,17 +1,61 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="es" class="no-js">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23F2E8D9' stroke='%232B4A30' stroke-width='1'/%3E%3Crect x='11' y='37' width='26' height='1.8' rx='.9' fill='%232B4A30'/%3E%3Cpath d='M14 37 Q15.5 22 24 19 Q32.5 22 34 37Z' fill='%232B4A30' fill-opacity='.15' stroke='%232B4A30' stroke-width='.9'/%3E%3Crect x='18' y='29' width='12' height='8' rx='1.2' fill='%232B4A30' fill-opacity='.2' stroke='%232B4A30' stroke-width='.8'/%3E%3Crect x='16' y='25.5' width='16' height='4' rx='1' fill='%232B4A30' fill-opacity='.2' stroke='%232B4A30' stroke-width='.8'/%3E%3Crect x='19' y='22' width='10' height='4' rx='1' fill='%232B4A30' fill-opacity='.2' stroke='%232B4A30' stroke-width='.8'/%3E%3Ccircle cx='24' cy='18.5' r='1.4' fill='%232B4A30'/%3E%3C/svg%3E" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Dulce Tentación Bakery by Dinamar — Tartas personalizadas artesanales en Madrid. Cumpleaños, bodas, comuniones y eventos. Encargos por WhatsApp." />
-    <title>Dulce Tentación · Tartas personalizadas en Madrid</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dulce Tentación · Tartas por encargo en Madrid</title>
+    <meta name="description" content="Tartas por encargo en Madrid hechas a mano por Dinamar: de cumpleaños, de boda y personalizadas, además de cupcakes, macarons y galletas. Recogida en el obrador o entrega en la Comunidad de Madrid." />
+    <meta name="theme-color" content="#f6efe6" />
+    <link rel="canonical" href="https://dulcetentacion.es/" />
+
+    <!-- Compartir en redes -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Dulce Tentación" />
+    <meta property="og:title" content="Dulce Tentación · Tartas por encargo en Madrid" />
+    <meta property="og:description" content="Tartas de cumpleaños, de boda y a medida, hechas a mano en Madrid. Diseña la tuya y mira el precio al momento." />
+    <meta property="og:url" content="https://dulcetentacion.es/" />
+    <meta property="og:image" content="https://dulcetentacion.es/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Foto del hero: se pide antes que nada en la portada -->
+    <link rel="preload" as="image" href="/img/tarta-flores-silvestres-1440.webp"
+      imagesrcset="/img/tarta-flores-silvestres-640.webp 640w, /img/tarta-flores-silvestres-960.webp 960w, /img/tarta-flores-silvestres-1440.webp 1440w, /img/tarta-flores-silvestres-2000.webp 2000w"
+      imagesizes="(min-width: 900px) 42vw, 90vw" fetchpriority="high" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Bakery",
+        "name": "Dulce Tentación",
+        "description": "Pastelería por encargo en Madrid: tartas personalizadas, de cumpleaños y de boda, y cajas de dulces.",
+        "url": "https://dulcetentacion.es/",
+        "image": "https://dulcetentacion.es/share.jpg",
+        "telephone": "+34 624 453 805",
+        "servesCuisine": "Pastelería",
+        "priceRange": "€€",
+        "areaServed": "Comunidad de Madrid",
+        "address": { "@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES" },
+        "openingHoursSpecification": [{
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "09:00", "closes": "20:00"
+        }],
+        "sameAs": ["https://www.instagram.com/dulcetentacionbakery_madrid"]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="padding:24px;font-family:sans-serif">Esta web necesita JavaScript para hacer encargos. También puedes escribirnos por WhatsApp al 624 453 805.</p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -1,0 +1,155 @@
+/* ── Hero: texto + foto en arco con mini foto y sello ─────── */
+.hero { padding-top: calc(var(--header-h) + clamp(20px, 5vw, 64px)); padding-bottom: clamp(56px, 8vw, 112px); }
+.hero__grid { display: grid; gap: clamp(40px, 6vw, 80px); align-items: center; }
+@media (min-width: 900px) {
+  /* El hero ocupa la primera pantalla él solo */
+  .hero { min-height: 100vh; min-height: 100svh; display: grid; align-items: center; }
+  .hero__grid { grid-template-columns: 1fr 1fr; }
+}
+
+.hero__text { display: grid; gap: var(--s5); justify-items: start; }
+.hero__text h1 { font-size: clamp(2.6rem, 1.6rem + 4.2vw, 5.25rem); max-width: 13ch; }
+.hero__text .lead { max-width: 44ch; color: var(--cacao-2); }
+
+.hero__facts { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s2); }
+.hero__facts li {
+  padding: 8px 16px; border-radius: var(--pill); background: rgba(255, 250, 244, .7);
+  border: 1px solid var(--rose-deep); font-size: var(--fs-sm); color: var(--cacao-2);
+}
+.hero__facts strong { color: var(--cacao); font-weight: 700; }
+
+.hero__media { position: relative; max-width: 520px; width: 100%; justify-self: center; }
+.hero__main { box-shadow: 0 30px 60px -30px rgba(46, 31, 24, .45); }
+.hero__stamp { position: absolute; right: -6%; top: 6%; width: 30%; max-width: 150px; filter: drop-shadow(0 10px 18px rgba(46, 31, 24, .2)); }
+.stamp__ring { transform-origin: 80px 80px; animation: spin 22s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 899px) {
+  .hero__grid { gap: var(--s6); }
+  .hero__media { order: -1; max-width: 460px; }
+  .hero__main { aspect-ratio: 16 / 10; }
+  .hero__text { gap: var(--s4); }
+  /* En móvil los botones van justo bajo el titular para verse sin desplazarse */
+  .hero__text .btn-row { order: 2; width: 100%; }
+  .hero__text .lead { order: 3; }
+  .hero__facts { order: 4; }
+  .hero__text h1 { font-size: clamp(1.9rem, 1.2rem + 3.6vw, 3.25rem); max-width: 15ch; }
+  .hero__stamp { right: -2%; top: -4%; width: 26%; }
+}
+
+/* ── Cinta en movimiento ──────────────────────────────────── */
+.marquee { overflow: hidden; background: var(--cacao); color: var(--cream); padding-block: 18px; }
+.marquee__track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__row { display: flex; flex-shrink: 0; }
+.marquee__row > span {
+  display: inline-flex; align-items: center; gap: 28px; padding-right: 28px;
+  font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); white-space: nowrap;
+}
+.marquee__dot { color: var(--honey); font-style: normal; font-size: .8em; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+@media (max-width: 639px) {
+  .hero { padding-bottom: 48px; }
+  .hero__grid { gap: var(--s5); }
+  .hero__main { aspect-ratio: 16 / 9 !important; }
+  .hero__facts li { padding: 6px 12px; }
+  .marquee { padding-block: 12px; }
+  .marquee__row > span { font-size: 1.125rem; gap: 18px; padding-right: 18px; }
+  .section-head { margin-bottom: 28px; }
+  .steps { gap: var(--s4); margin: var(--s5) 0; }
+  .steps h3, .occasion__label { font-size: 1.0625rem; }
+  .home-social__handle { font-size: 1.3rem; }
+  .contact-facts li { padding: var(--s4); }
+}
+
+/* ── Ocasiones: círculos ──────────────────────────────────── */
+.section-head--center { margin-inline: auto; text-align: center; }
+.occasions__list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(20px, 4vw, 48px); }
+@media (min-width: 900px) { .occasions__list { grid-template-columns: repeat(4, 1fr); } }
+.occasion { display: grid; gap: var(--s4); justify-items: center; text-decoration: none; }
+.occasion .photo { width: 100%; border: 6px solid var(--paper); box-shadow: 0 0 0 1.5px var(--line); transition: box-shadow var(--t-med) var(--ease), transform var(--t-med) var(--ease); }
+.occasion:hover .photo { box-shadow: 0 0 0 2px var(--rasp); transform: translateY(-3px); }
+.occasion__label { display: block; text-align: center; font-family: var(--serif); font-size: clamp(1.125rem, 1rem + .6vw, 1.375rem); font-weight: 520; line-height: 1.25; }
+.occasion__label svg { display: inline-block; vertical-align: -2px; margin-left: 4px; transition: transform var(--t-med) var(--ease); color: var(--rasp); }
+.occasion:hover .occasion__label svg { transform: translateX(4px); }
+
+/* Cabecera de sección con botón a la derecha */
+.home-head-row { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s4); }
+
+.media-link { display: block; position: relative; }
+
+/* ── Tarta a medida ───────────────────────────────────────── */
+.custom-band { padding-top: clamp(80px, 10vw, 144px); }
+.price-sticker {
+  position: absolute; right: -14px; bottom: -18px; width: 124px; height: 124px; border-radius: 50%;
+  display: grid; place-content: center; text-align: center; transform: rotate(-8deg);
+  background: var(--honey); color: var(--cacao); font-size: var(--fs-xs); font-weight: 600; line-height: 1.2;
+  box-shadow: 0 10px 24px -10px rgba(46, 31, 24, .5);
+}
+.price-sticker strong { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; }
+@media (max-width: 639px) {
+  .price-sticker { right: 8px; bottom: -14px; width: 96px; height: 96px; font-size: 11px; }
+  .price-sticker strong { font-size: .95rem; }
+}
+
+.steps { list-style: none; display: grid; gap: var(--s5); margin: var(--s6) 0; }
+.steps li { display: grid; grid-template-columns: 44px 1fr; gap: var(--s4); align-items: start; }
+.steps__n {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--rose); color: var(--rasp); font-family: var(--serif); font-size: 1.25rem; font-weight: 600;
+}
+.steps h3 { font-size: 1.375rem; margin-bottom: 2px; }
+
+/* ── Obrador ──────────────────────────────────────────────── */
+.obrador__media { max-width: 460px; justify-self: center; width: 100%; }
+
+/* ── Galería con piezas de distinto tamaño ────────────────── */
+.gallery { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s3); }
+@media (max-width: 899px) { .gallery .g-tall { grid-column: span 2; } }
+@media (min-width: 900px) {
+  .gallery { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; gap: var(--s4); }
+  .gallery .g-tall { grid-row: span 2; grid-column: span 2; }
+  .gallery .g-wide { grid-column: span 2; }
+  .gallery .g-tall .photo, .gallery .g-tall .media-link { height: 100%; }
+  .gallery .g-wide .photo { aspect-ratio: 2 / 1; }
+}
+
+/* ── Instagram como momento tipográfico ───────────────────── */
+.home-social__inner { display: grid; gap: var(--s6); align-items: end; }
+@media (min-width: 900px) { .home-social__inner { grid-template-columns: 1fr 1fr; } }
+.home-social h2 em { color: var(--honey); }
+.home-social__handle {
+  display: flex; align-items: center; gap: var(--s3); flex-wrap: wrap;
+  padding: clamp(20px, 3vw, 32px); border-radius: var(--radius-lg); background: rgba(246, 239, 230, .08);
+  font-family: var(--serif); font-style: italic; font-size: clamp(1.5rem, .9rem + 2.2vw, 2.6rem); line-height: 1.1;
+  color: var(--cream); text-decoration: none; word-break: break-word;
+  transition: background var(--t-med) var(--ease), transform var(--t-med) var(--ease);
+}
+.home-social__handle:hover { background: rgba(246, 239, 230, .14); transform: translateY(-2px); }
+.home-social__arrow { margin-left: auto; color: var(--honey); transition: transform var(--t-med) var(--ease); }
+.home-social__handle:hover .home-social__arrow { transform: translate(4px, -4px); }
+
+/* ── Opiniones ────────────────────────────────────────────── */
+.reviews { list-style: none; }
+.review { display: grid; gap: var(--s4); padding: var(--s5); border-radius: var(--radius-lg); background: rgba(246, 239, 230, .07); }
+.review__stars { display: flex; gap: 2px; color: var(--honey); }
+.review blockquote p { font-family: var(--serif); font-size: 1.25rem; line-height: 1.45; }
+.review__who { font-size: var(--fs-sm); color: #d8c8b6; }
+.section--dark h2 em { color: var(--honey); }
+
+/* ── Contacto ─────────────────────────────────────────────── */
+.contact-card {
+  display: grid; gap: clamp(32px, 5vw, 72px); align-items: start;
+}
+@media (min-width: 900px) { .contact-card { grid-template-columns: 1.1fr .9fr; } }
+.contact-facts { list-style: none; display: grid; gap: var(--s3); }
+.contact-facts li {
+  display: grid; grid-template-columns: 44px 1fr; gap: var(--s4); align-items: start;
+  padding: var(--s5); border-radius: var(--radius-lg); background: var(--paper); border: 1px solid var(--line);
+}
+.contact-facts svg { color: var(--rasp); background: var(--rose); border-radius: 50%; padding: 10px; width: 44px; height: 44px; }
+.contact-facts h3 { font-size: 1.25rem; margin-bottom: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track, .stamp__ring { animation: none !important; }
+}

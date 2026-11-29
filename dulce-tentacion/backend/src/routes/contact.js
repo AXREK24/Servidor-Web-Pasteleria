@@ -1,69 +1,59 @@
 /**
  * /api/contact
  * ─────────────────────────────────────────────────────────────
- * POST /  · crea ContactMessage + notifica a Dinamar + auto-respuesta
+ * POST /  · guarda la consulta, avisa a Dinamar y envía acuse al cliente
  */
 
 import { Router } from "express";
 import { prisma } from "../services/prisma.js";
-import {
-  sendEmail,
-  emailContactNotification,
-  emailContactAutoReply,
-} from "../services/email.js";
+import { sendEmail, emailContactNotification, emailContactAutoReply } from "../services/email.js";
+import { EVENT_TYPES } from "../config/catalog.js";
+import { route } from "../lib/http.js";
+import { rules, validate } from "../lib/validate.js";
 
 const router = Router();
 
-router.post("/", async (req, res, next) => {
-  try {
-    const { name, email, phone, eventType, eventDate, guests, message } = req.body;
+router.post("/", route(async (req, res) => {
+  // Campo trampa: los bots lo rellenan, las personas no lo ven
+  if (req.body?.website) return res.status(201).json({ ok: true });
 
-    /* ── Validaciones básicas ─────────────────────────────── */
-    if (!name || !email || !message) {
-      return res.status(400).json({ error: "Nombre, email y mensaje son obligatorios" });
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return res.status(400).json({ error: "Email no válido" });
-    }
-    if (message.length > 2000) {
-      return res.status(400).json({ error: "Mensaje demasiado largo" });
-    }
+  const data = validate({
+    name:      rules.text({ required: true, min: 2, max: 80, label: "El nombre" }),
+    email:     rules.email(),
+    phone:     rules.phone({ required: false }),
+    eventType: rules.oneOf(EVENT_TYPES, { label: "El tipo de celebración" }),
+    eventDate: rules.date({ required: false, label: "La fecha" }),
+    guests:    rules.int({ min: 1, max: 500, label: "El número de personas" }),
+    message:   rules.text({ required: true, min: 10, max: 2000, label: "El mensaje" }),
+    consent:   rules.bool({ mustBeTrue: true, message: "Necesitamos tu permiso para responderte" }),
+  }, req.body);
 
-    /* ── Upsert customer ──────────────────────────────────── */
-    const customer = await prisma.customer.upsert({
-      where:  { email },
-      update: { name, phone: phone || undefined },
-      create: { email, name, phone: phone || null },
+  const contactMessage = await prisma.$transaction(async tx => {
+    const customer = await tx.customer.upsert({
+      where:  { email: data.email },
+      update: { name: data.name, ...(data.phone ? { phone: data.phone } : {}) },
+      create: { email: data.email, name: data.name, phone: data.phone },
     });
-
-    /* ── Crear ContactMessage ─────────────────────────────── */
-    const contactMessage = await prisma.contactMessage.create({
+    return tx.contactMessage.create({
       data: {
         customerId: customer.id,
-        name,
-        email,
-        phone:     phone || null,
-        eventType: eventType || "otro",
-        eventDate: eventDate ? new Date(eventDate) : null,
-        guests:    guests ? Number(guests) : null,
-        message,
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        eventType: data.eventType,
+        eventDate: data.eventDate,
+        guests: data.guests,
+        message: data.message,
       },
     });
+  });
 
-    /* ── Emails (no bloqueantes) ──────────────────────────── */
-    Promise.all([
-      sendEmail(emailContactNotification(contactMessage)),
-      sendEmail(emailContactAutoReply(contactMessage)),
-    ]).catch(err => console.error("Email send failed:", err));
+  Promise.all([
+    sendEmail(emailContactNotification(contactMessage)),
+    sendEmail(emailContactAutoReply(contactMessage)),
+  ]).catch(err => console.error("[email] contacto", err.message));
 
-    res.json({
-      ok: true,
-      messageId: contactMessage.id,
-      message: "Mensaje recibido. Dinamar te responderá en menos de 24 horas.",
-    });
-  } catch (err) {
-    next(err);
-  }
-});
+  res.status(201).json({ ok: true, messageId: contactMessage.id });
+}));
 
 export default router;

@@ -23,9 +23,10 @@ datasource db {
 // La validación de estos valores se hace en la capa de la API
 // (backend/src/routes/*.js), no en la base de datos.
 //
-// Category:      CUMPLEANOS | BODAS | COMUNIONES | BAUTIZOS | EMPRESAS | TEMATICAS
+// Category:      CUMPLEANOS | BODAS | COMUNIONES | BAUTIZOS | EMPRESAS | TEMATICAS | DULCES
 // OrderStatus:   PENDING | CONFIRMED | IN_PRODUCTION | READY | DELIVERED | CANCELLED
 // PaymentMethod: STRIPE | BIZUM | TRANSFER | CASH
+// DeliveryMethod: PICKUP | DELIVERY
 // PaymentStatus: PENDING | PAID | REFUNDED | FAILED
 // MessageStatus: NEW | READ | REPLIED | ARCHIVED
 // ═══════════════════════════════════════════════════════════════
@@ -44,6 +45,12 @@ model Product {
   isActive     Boolean   @default(true)
   isFeatured   Boolean   @default(false)
   badge        String?   // "Bestseller", "Premium", etc.
+
+  // Ficha del producto
+  ingredients  String?   // texto libre: "Bizcocho de vainilla, nata, fresas…"
+  allergens    String?   // lista separada por comas: "gluten,huevo,leche"
+  photo        String?   // slug de src/data/photos.json o URL absoluta de una foto propia
+  sortOrder    Int       @default(0)
 
   // Estética visual (placeholders en frontend)
   bgColor      String?   // "#D8C9B8"
@@ -131,7 +138,9 @@ model Order {
   deliveryCity    String         @default("Madrid")
   deliveryZip     String?
   deliveryNotes   String?
+  deliveryMethod  String         @default("PICKUP")
   eventDate       DateTime?
+  adminNotes      String?
 
   // Pago
   paymentMethod   String         @default("STRIPE")
@@ -197,6 +206,23 @@ model ContactMessage {
 
   @@index([status])
   @@index([email])
+}
+
+// ═══════════════════════════════════════════════════════════════
+// OPINIONES (solo reales: las publica Dinamar desde el panel)
+// ═══════════════════════════════════════════════════════════════
+
+model Review {
+  id          Int      @id @default(autoincrement())
+  author      String           // "Lucía M."
+  text        String
+  rating      Int      @default(5)
+  occasion    String?          // "Cumpleaños de 40", "Boda en Aranjuez"
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished])
 }
 
 // ═══════════════════════════════════════════════════════════════

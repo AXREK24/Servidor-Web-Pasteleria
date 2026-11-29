@@ -1,8 +1,15 @@
 /**
- * generateOrderNumber — formato DT-XXXXX (5 chars alfanuméricos)
+ * generateOrderNumber — formato DT-XXXXXX
+ * 6 caracteres de un alfabeto sin 0/O/1/I (fáciles de dictar por teléfono),
+ * generados con crypto: ~887 millones de combinaciones.
  */
 
+import { randomInt } from "node:crypto";
+
+const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
 export function generateOrderNumber() {
-  const random = Math.random().toString(36).slice(2, 7).toUpperCase();
-  return `DT-${random}`;
+  let code = "";
+  for (let i = 0; i < 6; i++) code += ALPHABET[randomInt(ALPHABET.length)];
+  return `DT-${code}`;
 }

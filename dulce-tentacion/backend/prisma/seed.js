@@ -1,214 +1,180 @@
 /**
- * Seed inicial — Dulce Tentación
+ * Seed — carta inicial de Dulce Tentación
  * ─────────────────────────────────────────────────────────────
- * Carga los 12 productos del catálogo en la base de datos.
+ * Ejecutar:  npm run db:seed   (idempotente: upsert por slug)
  *
- * Ejecutar:
- *   npm run db:seed
- *
- * NOTA: idempotente (usa upsert por slug).
+ * - Los productos con `photo` salen en la web.
+ * - Los que aún no tienen foto propia se guardan ocultos (isActive: false):
+ *   en cuanto haya foto, se activan desde el panel /admin.
+ * - ⚠️ Ingredientes, alérgenos y precios de los productos nuevos son de
+ *   partida: Dinamar debe revisarlos antes de publicar.
+ * - No se crean opiniones: solo se publican las reales desde el panel.
  */
 
 import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
+const sizes = (...pairs) => pairs.map(([label, price], i) => ({ label, price, sortOrder: i + 1 }));
+
 const PRODUCTS = [
+  /* ── Visibles (con fotografía) ─────────────────────────── */
   {
-    slug: "tarta-floral-acuarela",
-    category: "CUMPLEANOS",
-    name: "Tarta Floral Acuarela",
-    description: "Diseño pintado a mano, flores en acuarela sobre frosting sedoso. Base de bizcocho de vainilla con relleno de mermelada de frambuesa y nata montada.",
-    basePrice: 75, isFeatured: true, badge: "La más pedida",
-    bgColor: "#D8C9B8", accentColor: "#B08D5C", rating: 5.0, reviewCount: 38,
-    hashtags: "#tartaspersonalizadas #tartasmadrid #tartafloral",
-    sizes: [
-      { label: "8 personas",  price: 75,  sortOrder: 1 },
-      { label: "12 personas", price: 110, sortOrder: 2 },
-      { label: "16 personas", price: 145, sortOrder: 3 },
-    ],
+    slug: "tarta-floral-acuarela", category: "CUMPLEANOS", sortOrder: 1,
+    name: "Tarta floral",
+    description: "Bizcocho de vainilla con mermelada de frambuesa y nata montada, cubierto de buttercream liso y flores frescas de temporada. Le ponemos tu nombre o una dedicatoria corta sin coste.",
+    ingredients: "Harina de trigo, huevo, mantequilla, azúcar, vainilla, frambuesa, nata, flores comestibles de temporada",
+    allergens: "gluten,huevo,leche",
+    photo: "tarta-flores-silvestres", badge: "La más pedida",
+    sizes: sizes(["8 raciones", 75], ["12 raciones", 110], ["16 raciones", 145]),
   },
   {
-    slug: "tarta-nupcial-3-pisos",
-    category: "BODAS",
-    name: "Tarta Nupcial 3 Pisos",
-    description: "Elegancia para el día más especial. Tres pisos con flores de azúcar o naturales, sabores a elegir. Incluye consulta de diseño personalizada.",
-    basePrice: 220, isFeatured: true, badge: "Encargo especial",
-    bgColor: "#C8D4C0", accentColor: "#4A7055", rating: 5.0, reviewCount: 22,
-    hashtags: "#tartaboda #weddingcake #bodas2025",
-    sizes: [
-      { label: "25 personas", price: 220, sortOrder: 1 },
-      { label: "40 personas", price: 320, sortOrder: 2 },
-      { label: "60 personas", price: 450, sortOrder: 3 },
-    ],
+    slug: "tarta-fresas-nata", category: "CUMPLEANOS", sortOrder: 2,
+    name: "Tarta de fresas y nata",
+    description: "Tres capas de bizcocho genovés empapado en almíbar suave, nata montada al momento y fresas frescas. Ligera, fresca y para todas las edades.",
+    ingredients: "Harina de trigo, huevo, azúcar, nata, fresas, mantequilla",
+    allergens: "gluten,huevo,leche",
+    photo: "tarta-fresas-nata", isFeatured: true,
+    sizes: sizes(["8 raciones", 42], ["12 raciones", 58], ["16 raciones", 76]),
   },
   {
-    slug: "tarta-red-velvet",
-    category: "CUMPLEANOS",
-    name: "Red Velvet",
-    description: "El clásico irresistible. Bizcocho rojo terciopelo con frosting de queso crema, frutos rojos y topper personalizado.",
-    basePrice: 68, rating: 4.9, reviewCount: 54,
-    bgColor: "#CFABA8", accentColor: "#8B4040",
-    hashtags: "#redvelvet #tartacumpleaños #tartasmadrid",
-    sizes: [
-      { label: "8 personas",  price: 68,  sortOrder: 1 },
-      { label: "12 personas", price: 98,  sortOrder: 2 },
-      { label: "16 personas", price: 130, sortOrder: 3 },
-    ],
+    slug: "tarta-capas-cacao", category: "CUMPLEANOS", sortOrder: 3,
+    name: "Tarta de capas de cacao",
+    description: "Base de brownie, capas de crema de mascarpone y bizcocho de cacao, terminada con cacao puro espolvoreado. Para quien pide «la de chocolate» sin dudar.",
+    ingredients: "Harina de trigo, huevo, chocolate negro, cacao, mascarpone, nata, azúcar, mantequilla",
+    allergens: "gluten,huevo,leche,soja",
+    photo: "porcion-tarta-cacao",
+    sizes: sizes(["8 raciones", 46], ["12 raciones", 64], ["16 raciones", 84]),
   },
   {
-    slug: "naked-cake-flores",
-    category: "BODAS",
-    name: "Naked Cake con Flores",
-    description: "Rusticidad elegante. Capas de bizcocho visibles, frosting mínimo y flores naturales de temporada. Perfecto para bodas al aire libre.",
-    basePrice: 185, rating: 5.0, reviewCount: 18,
-    bgColor: "#D4C8B4", accentColor: "#7A6A50",
-    hashtags: "#nakedcake #bohowedding #tartaboda",
-    sizes: [
-      { label: "20 personas", price: 185, sortOrder: 1 },
-      { label: "35 personas", price: 265, sortOrder: 2 },
-      { label: "50 personas", price: 370, sortOrder: 3 },
-    ],
+    slug: "tarta-queso-frutos-rojos", category: "CUMPLEANOS", sortOrder: 4,
+    name: "Tarta de queso al horno",
+    description: "Cremosa por dentro y tostada por fuera, sobre base de galleta. Se sirve con frambuesas, arándanos y fresas frescas.",
+    ingredients: "Queso crema, nata, huevo, azúcar, galleta (harina de trigo, mantequilla), frutos rojos",
+    allergens: "gluten,huevo,leche",
+    photo: "tarta-queso-frutos-rojos", isFeatured: true,
+    sizes: sizes(["8 raciones", 38], ["12 raciones", 52]),
   },
   {
-    slug: "tarta-comunion-elegante",
-    category: "COMUNIONES",
-    name: "Comunión Elegante",
-    description: "Blanco y dorado con detalles delicados. Cruz, lazo o flores según el estilo. Nombre incluido en azúcar.",
-    basePrice: 85, rating: 4.9, reviewCount: 31,
-    bgColor: "#D8D4BE", accentColor: "#8A8260",
-    hashtags: "#tartacomunion #firstcommunion #madridcakes",
-    sizes: [
-      { label: "12 personas", price: 85,  sortOrder: 1 },
-      { label: "20 personas", price: 130, sortOrder: 2 },
-      { label: "30 personas", price: 185, sortOrder: 3 },
-    ],
+    slug: "tarta-nupcial-3-pisos", category: "BODAS", sortOrder: 5,
+    name: "Tarta de boda",
+    description: "De dos a tres pisos, con flores naturales o de azúcar y los sabores que elijáis en la prueba. Incluye una reunión de diseño y la entrega y montaje en el lugar del banquete.",
+    ingredients: "Según los sabores elegidos en la prueba de diseño",
+    allergens: "gluten,huevo,leche",
+    photo: "tartas-boda", badge: "Con prueba de sabores",
+    sizes: sizes(["25 raciones", 220], ["40 raciones", 320], ["60 raciones", 450]),
   },
   {
-    slug: "drip-cake-chocolate",
-    category: "CUMPLEANOS",
-    name: "Drip Cake Chocolate",
-    description: "Ganache de chocolate negro cayendo en cascada sobre tarta de vainilla. Coronada con macarons, fresas y flores comestibles.",
-    basePrice: 72, rating: 4.9, reviewCount: 42,
-    bgColor: "#C4A88C", accentColor: "#6B4C30",
-    hashtags: "#dripcake #chocolatecake #tartascumpleaños",
-    sizes: [
-      { label: "8 personas",  price: 72,  sortOrder: 1 },
-      { label: "12 personas", price: 105, sortOrder: 2 },
-      { label: "16 personas", price: 138, sortOrder: 3 },
-    ],
+    slug: "mesa-dulces", category: "EMPRESAS", sortOrder: 6,
+    name: "Mesa dulce",
+    description: "Una mesa completa para el evento: tarta central, cupcakes, galletas decoradas, macarons y trufas, con montaje incluido. Nos adaptamos a los colores de la celebración.",
+    ingredients: "Variado según la selección",
+    allergens: "gluten,huevo,leche,frutos_secos,soja",
+    photo: "macarons-colores", badge: "Montaje incluido",
+    sizes: sizes(["30 invitados", 250], ["50 invitados", 380], ["80 invitados", 520]),
   },
   {
-    slug: "tarta-bautizo-baby",
-    category: "BAUTIZOS",
-    name: "Bautizo Baby",
-    description: "Ternura en cada detalle. Osito, conejito o cigüeña en fondant con nombre y fecha en azúcar.",
-    basePrice: 78, rating: 5.0, reviewCount: 16,
-    bgColor: "#C8D8D0", accentColor: "#4A7060",
-    hashtags: "#tartabautizo #babyshower #bautizomadrid",
-    sizes: [
-      { label: "10 personas", price: 78,  sortOrder: 1 },
-      { label: "15 personas", price: 110, sortOrder: 2 },
-      { label: "20 personas", price: 140, sortOrder: 3 },
-    ],
+    slug: "cupcakes-frambuesa", category: "DULCES", sortOrder: 7,
+    name: "Cupcakes de frambuesa",
+    description: "Bizcocho de vainilla y crema de mantequilla batida con frambuesa natural, sin colorantes. Llegan en caja lista para regalar.",
+    ingredients: "Harina de trigo, huevo, mantequilla, azúcar, frambuesa, leche, vainilla",
+    allergens: "gluten,huevo,leche",
+    photo: "cupcakes-frambuesa",
+    sizes: sizes(["Caja de 6", 21], ["Caja de 12", 39]),
   },
   {
-    slug: "tarta-pinata",
-    category: "TEMATICAS",
-    name: "Tarta Piñata Sorpresa",
-    description: "Al cortarla, caen chuches de colores. El WOW garantizado. Exterior personalizable con cualquier diseño, interior relleno de sorpresa.",
-    basePrice: 82, isFeatured: true, badge: "Bestseller",
-    bgColor: "#D0C0C8", accentColor: "#7A5068", rating: 5.0, reviewCount: 33,
-    hashtags: "#piñatacake #tartapiñata #sorpresa",
-    sizes: [
-      { label: "10 personas", price: 82,  sortOrder: 1 },
-      { label: "15 personas", price: 120, sortOrder: 2 },
-    ],
+    slug: "macarons-caramelo", category: "DULCES", sortOrder: 8,
+    name: "Macarons de caramelo salado",
+    description: "Conchas de almendra hechas a mano y un relleno de caramelo con flor de sal. Crujientes por fuera, tiernos por dentro.",
+    ingredients: "Almendra molida, azúcar, clara de huevo, nata, mantequilla, flor de sal",
+    allergens: "frutos_secos,huevo,leche",
+    photo: "macarons-caramelo",
+    sizes: sizes(["Caja de 12", 18], ["Caja de 24", 34]),
   },
   {
-    slug: "tarta-corporativa",
-    category: "EMPRESAS",
-    name: "Tarta Corporativa",
-    description: "Logo de empresa impreso en papel de azúcar o modelado en fondant. Elegante y memorable para presentaciones.",
-    basePrice: 90, rating: 4.9, reviewCount: 14,
-    bgColor: "#C8C8B8", accentColor: "#6A6A58",
-    hashtags: "#tartaempresa #corporativecake #eventoscorporativos",
-    sizes: [
-      { label: "15 personas", price: 90,  sortOrder: 1 },
-      { label: "25 personas", price: 145, sortOrder: 2 },
-      { label: "40 personas", price: 205, sortOrder: 3 },
-    ],
+    slug: "galletas-decoradas", category: "DULCES", sortOrder: 9,
+    name: "Galletas decoradas",
+    description: "Galletas de mantequilla y especias decoradas a mano con glasa. Hacemos las formas y colores de tu celebración, con nombres incluidos.",
+    ingredients: "Harina de trigo, mantequilla, azúcar, huevo, miel, jengibre, canela, azúcar glas",
+    allergens: "gluten,huevo,leche",
+    photo: "galletas-jengibre", isFeatured: true,
+    sizes: sizes(["Docena", 24], ["Dos docenas", 44]),
   },
   {
-    slug: "tarta-geoda",
-    category: "TEMATICAS",
-    name: "Geoda & Mármol",
-    description: "Obra de arte comestible. Cristales de geoda en azúcar sobre efecto mármol pintado a mano. Cada tarta es única e irrepetible.",
-    basePrice: 95, isFeatured: true, badge: "Edición limitada",
-    bgColor: "#C0C4D4", accentColor: "#4A5080", rating: 5.0, reviewCount: 19,
-    hashtags: "#geodacake #marblechocolate #handmade",
-    sizes: [
-      { label: "8 personas",  price: 95,  sortOrder: 1 },
-      { label: "12 personas", price: 138, sortOrder: 2 },
-      { label: "16 personas", price: 178, sortOrder: 3 },
-    ],
+    slug: "rollos-canela", category: "DULCES", sortOrder: 10,
+    name: "Rollos de canela",
+    description: "Masa de brioche fermentada despacio, canela y glaseado de queso crema. Para desayunos de domingo y oficinas con hambre.",
+    ingredients: "Harina de trigo, leche, mantequilla, huevo, azúcar moreno, canela, queso crema, levadura",
+    allergens: "gluten,huevo,leche",
+    photo: "rollos-canela",
+    sizes: sizes(["Bandeja de 6", 18], ["Bandeja de 12", 33]),
   },
   {
-    slug: "tarta-foto",
-    category: "CUMPLEANOS",
-    name: "Tarta con Foto",
-    description: "Tu foto favorita impresa en papel de azúcar comestible. Enmarcada en la tarta que elijas.",
-    basePrice: 65, rating: 4.8, reviewCount: 47,
-    bgColor: "#B8C8D8", accentColor: "#4A6080",
-    hashtags: "#tartafoto #photocake #tartacumpleaños",
-    sizes: [
-      { label: "8 personas",  price: 65, sortOrder: 1 },
-      { label: "12 personas", price: 95, sortOrder: 2 },
-    ],
+    slug: "trufas-chocolate", category: "DULCES", sortOrder: 11,
+    name: "Trufas de chocolate",
+    description: "Ganache de chocolate negro, con leche y blanco, terminadas a mano. Una caja pequeña que siempre queda bien.",
+    ingredients: "Chocolate negro, con leche y blanco, nata, mantequilla, cacao",
+    allergens: "leche,soja",
+    photo: "trufas-chocolate",
+    sizes: sizes(["Caja de 9", 15], ["Caja de 16", 25]),
   },
-  {
-    slug: "mesa-dulces",
-    category: "EMPRESAS",
-    name: "Mesa de Dulces",
-    description: "Servicio completo de candy bar para eventos: tartas, cupcakes, galletas, cake pops, macarons. Montaje incluido.",
-    basePrice: 250, badge: "Servicio completo", rating: 5.0, reviewCount: 11,
-    bgColor: "#D4C8B8", accentColor: "#7A6848",
-    hashtags: "#mesadulces #candybar #eventomadrid",
-    sizes: [
-      { label: "30 invitados", price: 250, sortOrder: 1 },
-      { label: "50 invitados", price: 380, sortOrder: 2 },
-      { label: "80 invitados", price: 520, sortOrder: 3 },
-    ],
-  },
+
+  /* ── Ocultos hasta tener foto propia (se activan desde /admin) ── */
+  { slug: "tarta-red-velvet", category: "CUMPLEANOS", name: "Red velvet", sortOrder: 20, isActive: false,
+    description: "Bizcocho rojo terciopelo con frosting de queso crema, frutos rojos y topper personalizado.",
+    allergens: "gluten,huevo,leche", sizes: sizes(["8 raciones", 68], ["12 raciones", 98], ["16 raciones", 130]) },
+  { slug: "naked-cake-flores", category: "BODAS", name: "Naked cake con flores", sortOrder: 21, isActive: false,
+    description: "Capas de bizcocho a la vista, frosting mínimo y flores naturales de temporada. Para bodas al aire libre.",
+    allergens: "gluten,huevo,leche", sizes: sizes(["20 raciones", 185], ["35 raciones", 265], ["50 raciones", 370]) },
+  { slug: "tarta-comunion-elegante", category: "COMUNIONES", name: "Tarta de comunión", sortOrder: 22, isActive: false,
+    description: "Blanco y dorado con detalles delicados: cruz, lazo o flores según el estilo. Nombre incluido en azúcar.",
+    allergens: "gluten,huevo,leche", sizes: sizes(["12 raciones", 85], ["20 raciones", 130], ["30 raciones", 185]) },
+  { slug: "drip-cake-chocolate", category: "CUMPLEANOS", name: "Drip cake de chocolate", sortOrder: 23, isActive: false,
+    description: "Ganache de chocolate negro cayendo sobre tarta de vainilla, coronada con macarons, fresas y flores comestibles.",
+    allergens: "gluten,huevo,leche,frutos_secos", sizes: sizes(["8 raciones", 72], ["12 raciones", 105], ["16 raciones", 138]) },
+  { slug: "tarta-bautizo-baby", category: "BAUTIZOS", name: "Tarta de bautizo", sortOrder: 24, isActive: false,
+    description: "Osito, conejito o cigüeña en fondant con nombre y fecha en azúcar.",
+    allergens: "gluten,huevo,leche", sizes: sizes(["10 raciones", 78], ["15 raciones", 110], ["20 raciones", 140]) },
+  { slug: "tarta-pinata", category: "TEMATICAS", name: "Tarta piñata", sortOrder: 25, isActive: false,
+    description: "Al cortarla caen chuches de colores. Exterior personalizable con cualquier diseño.",
+    allergens: "gluten,huevo,leche", sizes: sizes(["10 raciones", 82], ["15 raciones", 120]) },
+  { slug: "tarta-corporativa", category: "EMPRESAS", name: "Tarta corporativa", sortOrder: 26, isActive: false,
+    description: "Logo de empresa impreso en papel de azúcar o modelado en fondant, para presentaciones y aniversarios.",
+    allergens: "gluten,huevo,leche", sizes: sizes(["15 raciones", 90], ["25 raciones", 145], ["40 raciones", 205]) },
+  { slug: "tarta-geoda", category: "TEMATICAS", name: "Geoda y mármol", sortOrder: 27, isActive: false,
+    description: "Cristales de geoda en azúcar sobre efecto mármol pintado a mano. Cada tarta es distinta.",
+    allergens: "gluten,huevo,leche", sizes: sizes(["8 raciones", 95], ["12 raciones", 138], ["16 raciones", 178]) },
+  { slug: "tarta-foto", category: "CUMPLEANOS", name: "Tarta con foto", sortOrder: 28, isActive: false,
+    description: "Tu foto favorita impresa en papel de azúcar comestible, sobre la tarta que elijas.",
+    allergens: "gluten,huevo,leche", sizes: sizes(["8 raciones", 65], ["12 raciones", 95]) },
+
+  /* ── Interno: soporte de las tartas del configurador ── */
+  { slug: "tarta-personalizada", category: "TEMATICAS", name: "Tarta personalizada", sortOrder: 99, isActive: false,
+    description: "Producto interno del configurador. El precio se calcula en config/catalog.js.",
+    sizes: sizes(["Configurada", 1]) },
 ];
 
 async function main() {
-  console.log("🌱  Seeding database...\n");
-
+  console.log("Sembrando la carta…\n");
   for (const p of PRODUCTS) {
-    const { sizes, ...productData } = p;
-
+    const { sizes: productSizes, ...data } = p;
+    const productData = {
+      isActive: true, isFeatured: false, badge: null, photo: null, ingredients: null, allergens: null,
+      ...data,
+      basePrice: Math.min(...productSizes.map(s => s.price)),
+    };
     const product = await prisma.product.upsert({
       where: { slug: p.slug },
       update: productData,
       create: productData,
     });
-
-    // Reemplazar sizes (delete + create para idempotencia)
     await prisma.productSize.deleteMany({ where: { productId: product.id } });
-    await prisma.productSize.createMany({
-      data: sizes.map(s => ({ ...s, productId: product.id })),
-    });
-
-    console.log(`  ✓ ${p.name}`);
+    await prisma.productSize.createMany({ data: productSizes.map(s => ({ ...s, productId: product.id })) });
+    console.log(`  ${product.isActive ? "✓" : "·"} ${p.name}`);
   }
-
-  console.log(`\n✅  Seed completado: ${PRODUCTS.length} productos.\n`);
+  console.log(`\nListo: ${PRODUCTS.filter(p => p.isActive !== false).length} visibles, ${PRODUCTS.filter(p => p.isActive === false).length} ocultos.\n`);
 }
 
 main()
-  .catch(e => {
-    console.error("❌  Seed falló:", e);
-    process.exit(1);
-  })
+  .catch(e => { console.error("El seed falló:", e); process.exit(1); })
   .finally(() => prisma.$disconnect());

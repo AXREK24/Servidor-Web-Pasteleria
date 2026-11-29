@@ -1,154 +1,75 @@
-/**
- * ProductCard — tarjeta de producto con hover instagram-style
- */
-
 import { useState } from "react";
-import { Star } from "lucide-react";
-import { CakeIllustration } from "../ui/Illustrations";
-import Badge from "../ui/Badge";
-import { CATEGORY_LABELS } from "../../data/products";
+import { Link } from "react-router-dom";
+import { Check, Plus } from "lucide-react";
+import { useCart } from "../../context/CartContext";
+import { euro } from "../../lib/format";
+import Photo from "../Photo";
+import "./Catalog.css";
 
-export default function ProductCard({ product, onSelect }) {
-  const [hov, setHov] = useState(false);
+/** Tarjeta de la carta: foto grande, descripción, alérgenos y selector de tamaño. */
+export default function ProductCard({ product, headingLevel = 3, priority = false }) {
+  const { add } = useCart();
+  const [sizeLabel, setSizeLabel] = useState(product.sizes[0]?.label);
+  const [added, setAdded] = useState(false);
+  const size = product.sizes.find(s => s.label === sizeLabel) ?? product.sizes[0];
+  const H = `h${headingLevel}`;
 
-  const parsedSizes = product.sizes.map(s => {
-    const parts = s.split("—");
-    return { label: parts[0].trim(), price: parseFloat(parts[1]) };
-  });
-
-  const tagVariant =
-    product.category === "BODAS" ? "premium" :
-    product.tag === "Bestseller" ? "hot" : "default";
+  const onAdd = () => {
+    add({
+      type: "product",
+      productSlug: product.slug,
+      name: product.name,
+      photo: product.photo,
+      sizeLabel: size.label,
+      unitPrice: size.price,
+    });
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1600);
+  };
 
   return (
-    <article
-      onClick={() => onSelect(product)}
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
-      style={{
-        background: "var(--linen)",
-        cursor: "pointer",
-        border: `1px solid ${hov ? "var(--gold)" : "var(--border)"}`,
-        borderRadius: 3,
-        transform: hov ? "translateY(-3px)" : "none",
-        boxShadow: hov ? "0 12px 40px var(--shadow)" : "0 1px 6px var(--shadow)",
-        transition: "all 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
-        overflow: "hidden",
-      }}
-    >
-      {/* Image area */}
-      <div
-        style={{
-          height: 210,
-          background: product.bg,
-          display: "flex", alignItems: "center", justifyContent: "center",
-          position: "relative", overflow: "hidden",
-        }}
-      >
-        {/* Grain texture */}
-        <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.12 }}>
-          <filter id={`noise${product.id}`}>
-            <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch" />
-            <feColorMatrix type="saturate" values="0" />
-          </filter>
-          <rect width="100%" height="100%" filter={`url(#noise${product.id})`} />
-        </svg>
+    <article className="product-card">
+      <Link to={`/carta/${product.slug}`} className="product-card__media" tabIndex={-1} aria-hidden="true">
+        <Photo name={product.photo} ratio="4x5" zoom priority={priority} sizes="(min-width: 900px) 33vw, (min-width: 640px) 50vw, 50vw" />
+        {product.badge && <span className="product-card__badge">{product.badge}</span>}
+      </Link>
 
-        {/* Cake illustration */}
-        <div style={{ transition: "transform 0.5s ease", transform: hov ? "scale(1.06)" : "scale(1)" }}>
-          <CakeIllustration color={product.accent} opacity={0.55} size={88} />
-        </div>
+      <div className="product-card__body">
+        <p className="product-card__cat">{product.categoryLabel}</p>
+        <H className="product-card__title">
+          <Link to={`/carta/${product.slug}`}>{product.name}</Link>
+        </H>
+        <p className="product-card__desc">{product.description}</p>
 
-        {/* Badge */}
-        {product.tag && (
-          <div style={{ position: "absolute", top: 12, left: 12 }}>
-            <Badge variant={tagVariant}>{product.tag}</Badge>
-          </div>
+        {product.allergens.length > 0 && (
+          <p className="product-card__allergens">
+            <span className="visually-hidden">Alérgenos: </span>
+            Contiene {product.allergens.map(a => a.label.toLowerCase()).join(", ")}
+          </p>
         )}
 
-        {/* Hover overlay */}
-        <div
-          style={{
-            position: "absolute", inset: 0,
-            background: "rgba(24, 40, 28, 0.6)",
-            display: "flex", flexDirection: "column",
-            alignItems: "center", justifyContent: "center",
-            gap: 6, padding: "0 20px", textAlign: "center",
-            opacity: hov ? 1 : 0,
-            transition: "opacity 0.3s",
-          }}
-        >
-          <p className="sans" style={{ fontSize: 11, color: "rgba(255,255,255,0.75)", lineHeight: 1.5 }}>
-            {product.hashtags}
-          </p>
-          <p className="sans" style={{ fontSize: 11, color: "var(--gold-lt)", letterSpacing: "0.05em" }}>
-            Ver detalles →
-          </p>
-        </div>
-      </div>
-
-      {/* Info */}
-      <div style={{ padding: "15px 18px 18px" }}>
-        {/* Rating + categoría */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
-            <Star size={11} fill="var(--gold)" color="var(--gold)" />
-            <span className="sans" style={{ fontSize: 11.5, color: "var(--gold)", fontWeight: 500 }}>
-              {product.rating}
-            </span>
-            <span className="sans" style={{ fontSize: 11, color: "var(--dust)" }}>
-              ({product.reviews})
-            </span>
-          </div>
-          <span className="sans" style={{
-            fontSize: 9.5, color: "var(--dust)",
-            letterSpacing: "0.1em", textTransform: "uppercase",
-          }}>
-            {CATEGORY_LABELS[product.category]}
-          </span>
+        <div className="product-card__buy">
+          {product.sizes.length > 1 ? (
+            <label className="product-card__size">
+              <span className="visually-hidden">Tamaño de {product.name}</span>
+              <select className="input" value={size.label} onChange={e => setSizeLabel(e.target.value)}>
+                {product.sizes.map(s => <option key={s.label} value={s.label}>{s.label} · {euro(s.price)}</option>)}
+              </select>
+            </label>
+          ) : (
+            <p className="product-card__single">{size.label}</p>
+          )}
+          <p className="product-card__price" aria-live="polite">{euro(size.price)}</p>
         </div>
 
-        <h3 style={{
-          fontFamily: "'DM Serif Display', serif",
-          fontSize: 18, color: "var(--ink)",
-          marginBottom: 6, lineHeight: 1.2,
-        }}>
-          {product.name}
-        </h3>
+        <button type="button" className={`btn btn--block add-btn${added ? " is-added" : ""}`} onClick={onAdd}>
+          {added ? <><Check size={18} aria-hidden="true" /> Añadida</> : <><Plus size={18} aria-hidden="true" /> Añadir al encargo</>}
+        </button>
 
-        <p className="sans" style={{
-          fontSize: 12.5, color: "var(--dust)", lineHeight: 1.65,
-          marginBottom: 14,
-          display: "-webkit-box",
-          WebkitLineClamp: 2, WebkitBoxOrient: "vertical",
-          overflow: "hidden",
-        }}>
-          {product.desc}
-        </p>
-
-        <div style={{
-          display: "flex", alignItems: "flex-end",
-          justifyContent: "space-between",
-          paddingTop: 12, borderTop: "1px solid var(--border)",
-        }}>
-          <div>
-            <span className="sans" style={{
-              fontSize: 10, color: "var(--dust)",
-              letterSpacing: "0.08em", textTransform: "uppercase",
-              display: "block", marginBottom: 2,
-            }}>
-              Desde
-            </span>
-            <span style={{
-              fontFamily: "'DM Serif Display', serif",
-              fontSize: 22, color: "var(--ink)",
-            }}>
-              {parsedSizes[0]?.price}€
-            </span>
-          </div>
-          <span className="sans" style={{ fontSize: 11.5, color: "var(--pine)", fontWeight: 500 }}>
-            {product.sizes.length} tamaños
-          </span>
+        {/* Móvil: tarjeta compacta; tamaño, alérgenos y descripción en la ficha */}
+        <div className="product-card__compact">
+          <p className="product-card__from">desde <strong>{euro(product.basePrice)}</strong></p>
+          <Link to={`/carta/${product.slug}`} className="btn btn--sm btn--block" aria-label={`Elegir tamaño de ${product.name}`}>Elegir</Link>
         </div>
       </div>
     </article>

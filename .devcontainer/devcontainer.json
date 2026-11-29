@@ -1,0 +1,16 @@
+{
+  // Entorno para GitHub Codespaces: instala todo, prepara la base de datos
+  // y arranca la web. El puerto 5173 es el que se comparte.
+  "name": "Dulce Tentación",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-20-bookworm",
+  "postCreateCommand": "cd dulce-tentacion/backend && npm install && npm run setup && cd ../frontend && npm install",
+  "postAttachCommand": "cd dulce-tentacion && node scripts/dev.mjs",
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": { "label": "Web Dulce Tentación", "onAutoForward": "openBrowser" },
+    "4000": { "label": "API (interna)", "onAutoForward": "silent" }
+  },
+  "customizations": {
+    "codespaces": { "openFiles": ["dulce-tentacion/README.md"] }
+  }
+}
